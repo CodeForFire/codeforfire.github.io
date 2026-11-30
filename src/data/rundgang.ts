@@ -48,21 +48,21 @@ export const ANSICHTEN: Ansicht[] = [
     kurz: 'Stammdaten',
     titel: 'Stammdaten',
     phase: 'vor',
-    alt: 'Stammdaten-Editor mit der Kategorie Fahrzeuge: sieben Fahrzeuge zweier Wachen mit Funkrufname, Sitzplätzen und ZF-Kennzeichen',
+    alt: 'Stammdaten-Editor mit der Kategorie Fahrzeuge: sieben Fahrzeuge zweier Wachen mit Funkrufname, Typ, Telefon, E-Mail, Sitzplätzen und ZF-Kennzeichen',
     text:
       'Alles, was im Einsatz in einer Auswahlliste steht, pflegt ihr einmal vorher: Fahrzeuge, Personal, ' +
-      'Rollen, Trupp-Typen, Checklisten und Links. Im Programm selbst ist nichts davon fest eingebaut – ' +
-      'eine frische Installation startet leer.',
+      'Rollen, Funkgruppen, Geräte, Messgase, Objekte, Straßen, Stichwörter, Textbausteine, Checklisten ' +
+      'und mehr. Im Programm selbst ist nichts davon fest eingebaut – eine frische Installation startet leer.',
     hotspots: [
       {
         ...at(205, 288),
         titel: 'Kategorien',
-        text: 'Fahrzeuge, Personal, Rollen, Einheiten-Status und Trupp-Typen. Ein Trupp-Typ bringt seine eigene Stärke und Einsatzzeit mit.',
+        text: 'Von Einheiten-Status und Trupp-Typen über Funkgruppen und Messgase bis zu Objekten, Straßen und Textbausteinen. Ein Trupp-Typ bringt seine eigene Stärke und Einsatzzeit mit.',
       },
       {
         ...at(1640, 137),
         titel: 'Sitzplätze und ZF',
-        text: 'Für jedes Fahrzeug die Zahl der Sitzplätze und ob ein Zugführer mitfährt. Damit füllt die Kräfte-Ansicht die Stärke später vor.',
+        text: 'Für jedes Fahrzeug die Zahl der Sitzplätze und ob ein Zugführer mitfährt, dazu Typ, Telefon und E-Mail. Damit füllt die Kräfte-Ansicht die Stärke vor, und die Kontakte kennen die Nummer.',
       },
       {
         ...at(205, 172),
@@ -113,28 +113,28 @@ export const ANSICHTEN: Ansicht[] = [
     kurz: 'Einsatzdaten',
     titel: 'Einsatzdaten',
     phase: 'im',
-    alt: 'Dialog „Einsatzdaten“ mit Stichwort B 3 – Zimmerbrand, Einsatznummer, Straße und Ortsteil',
+    alt: 'Dialog „Einsatzdaten“ mit Stichwort B 3 – Zimmerbrand, Einsatznummer, Straße, Hausnummer, PLZ, Ort und Ortsteil',
     text:
       'Stichwort, Einsatznummer und Adresse stehen in einem Dialog. Was die ILS erst später durchgibt, ' +
       'tragt ihr nach, sobald es da ist. Dokumentieren könnt ihr trotzdem sofort.',
     hotspots: [
       {
-        ...at(925, 486),
+        ...at(925, 460),
         titel: 'Stichwort',
-        text: 'Steht groß in der Kopfzeile jeder Ansicht und oben im PDF-Bericht.',
+        text: 'Wird aus euren Stammdaten vorgeschlagen und steht groß in der Kopfzeile jeder Ansicht und oben im PDF-Bericht.',
       },
       {
-        ...at(1145, 486),
+        ...at(1100, 460),
         titel: 'Einsatznummer',
-        text: 'Im bayerischen Format: B 1.2 JJMMTT lfd. Nr.',
+        text: 'Das Format wählt ihr in den Stammdaten, etwa das bayerische B 1.2 JJMMTT lfd. Nr.',
       },
       {
-        ...at(965, 553),
-        titel: 'Straße und Ortsteil',
-        text: 'Ergeben die Adresszeile im Bericht und in der Kopfzeile.',
+        ...at(960, 528),
+        titel: 'Adresse',
+        text: 'Straße und Ortsteil schlagen die Stammdaten vor, dazu kommen Hausnummer, PLZ und Ort. So ist auch ein Einsatz außerhalb der eigenen Gemeinde eindeutig.',
       },
       {
-        ...at(679, 28),
+        ...at(716, 28),
         titel: 'Jederzeit nachtragbar',
         text: 'Der Stift in der Kopfzeile öffnet den Dialog wieder – aus jeder Ansicht heraus.',
       },
@@ -161,7 +161,7 @@ export const ANSICHTEN: Ansicht[] = [
         text: 'Pflichtpunkte legt ihr in den Stammdaten fest.',
       },
       {
-        ...at(160, 134),
+        ...at(110, 134),
         titel: 'Noch offen',
         text: 'Der rote Punkt in der Seitenleiste bleibt, solange Pflichtpunkte offen sind.',
       },
@@ -177,20 +177,20 @@ export const ANSICHTEN: Ansicht[] = [
     kurz: 'ETB',
     titel: 'Einsatztagebuch',
     phase: 'im',
-    alt: 'Einsatztagebuch mit fünf Einträgen; Spalten Zeit, Richtung, Von, An, Eintrag und Bearbeiter',
+    alt: 'Einsatztagebuch mit fünf Einträgen; Spalten Zeit, Von, An, Eintrag und Erfasst von, darüber Suche und Filter',
     text:
-      'Das ETB ist das Herz des Einsatzes: jede Meldung mit Zeitstempel, Richtung und Bearbeiter. ' +
-      'Systemereignisse wie ein Rückzugsalarm oder eine CO-Messung landen hier automatisch.',
+      'Das ETB ist das Herz des Einsatzes: jede Meldung mit Zeitstempel, Von, An und wer sie erfasst hat. ' +
+      'Systemereignisse wie ein Rückzugsalarm landen hier automatisch, und die Suche findet jeden Eintrag wieder.',
     hotspots: [
       {
         ...at(475, 259),
-        titel: 'Richtung',
-        text: 'Eingang, Ausgang oder intern – so bleibt nachvollziehbar, wer wem was gemeldet hat.',
+        titel: 'Von und An',
+        text: 'Wer hat wem was gemeldet? So bleibt jeder Funkspruch nachvollziehbar.',
       },
       {
         ...at(848, 913),
         titel: 'Schnell mitschreiben',
-        text: 'Richtung, Von, An, Eintrag – Enter, und die Meldung steht. Ganz ohne Maus.',
+        text: 'Von, An, Eintrag – Enter, und die Meldung steht. Ganz ohne Maus. Mit „::“ holt ihr Textbausteine aus den Stammdaten.',
       },
       {
         ...at(1064, 913),
@@ -200,12 +200,44 @@ export const ANSICHTEN: Ansicht[] = [
       {
         ...at(1832, 299),
         titel: 'Korrigieren mit Historie',
-        text: 'Ein Eintrag lässt sich nachträglich ändern, das Original bleibt sichtbar. Nichts verschwindet unbemerkt.',
+        text: 'Eintrag, Von, An und Abschnitt lassen sich nachträglich ändern, das Original bleibt sichtbar. Nichts verschwindet unbemerkt.',
       },
       {
         ...at(1693, 208),
         titel: 'Systemmeldungen',
-        text: 'Blendet die automatischen Einträge aus, wenn ihr nur die Funksprüche lesen wollt.',
+        text: 'Blendet die automatischen Einträge aus, wenn ihr nur die Funksprüche lesen wollt. Messwerte sind von Haus aus ausgeblendet und stehen gesammelt im Bericht.',
+      },
+    ],
+  },
+  {
+    id: 'lagemeldung',
+    kurz: 'Lagemeldung',
+    titel: 'Lagemeldung',
+    phase: 'im',
+    alt: 'Lagemeldung im Entwurf mit Meldender, Einsatzstelle, Lage, Maßnahmen, Einheiten und Nachforderungen, darunter der fertige Funkspruch, rechts der Buchstabier-Helfer',
+    text:
+      'Die regelmäßige Lagemeldung an die ILS, Feld für Feld vorbereitet. Lagebuch setzt daraus den ' +
+      'Funkspruch zusammen, und nach dem Senden steht er nummeriert im ETB und im Bericht.',
+    hotspots: [
+      {
+        ...at(1020, 265),
+        titel: 'Vorbelegt',
+        text: 'Meldender und Einsatzstelle sind schon eingetragen. Was bleibt, sind Lage, Maßnahmen, Einheiten und Nachforderungen.',
+      },
+      {
+        ...at(1010, 670),
+        titel: 'Funkspruch',
+        text: 'Aus den Feldern wird ein Funkspruch in einem Stück, so wie ihr ihn vorlest.',
+      },
+      {
+        ...at(1500, 737),
+        titel: 'Senden an ILS',
+        text: 'Schreibt die Meldung als „LM 1“, „LM 2“, … ins ETB und startet den Countdown zur nächsten Rückmeldung neu.',
+      },
+      {
+        ...at(1527, 395),
+        titel: 'Buchstabieren',
+        text: 'ABC gibt ein Feld an den Buchstabier-Helfer. Die Tafel daneben kennt die deutsche Buchstabiertafel, DIN 5009 und NATO.',
       },
     ],
   },
@@ -214,10 +246,10 @@ export const ANSICHTEN: Ansicht[] = [
     kurz: 'Kräfte',
     titel: 'Kräfte',
     phase: 'im',
-    alt: 'Kräfteübersicht mit vier Fahrzeugen, Stärke, Atemschutzgeräteträgern, Status und Bemerkung, oben die Gesamtstärke 0/4/26/30',
+    alt: 'Kräfteübersicht mit vier Fahrzeugen, Typ, Abschnitt, Stärke, Atemschutzgeräteträgern, Status und Bemerkung, oben die Gesamtstärke 0/4/26/30',
     text:
-      'Hier seht ihr, welche Fahrzeuge da sind, mit welcher Stärke und in welchem Status. ' +
-      'Die Gesamtstärke habt ihr oben immer im Blick.',
+      'Hier seht ihr, welche Fahrzeuge da sind, in welchem Abschnitt, mit welcher Stärke und in welchem ' +
+      'Status. Die Gesamtstärke habt ihr oben immer im Blick.',
     hotspots: [
       {
         ...at(1650, 217),
@@ -232,12 +264,12 @@ export const ANSICHTEN: Ansicht[] = [
       {
         ...at(1420, 320),
         titel: 'Status',
-        text: 'Alarmiert, auf Anfahrt, im Einsatz, abgerückt – welche Status es gibt, legen eure Stammdaten fest.',
+        text: 'Alarmiert, auf Anfahrt, im Einsatz, abgerückt – welche Status es gibt, legen eure Stammdaten fest. Wer in der Organisation einem Abschnitt zugeordnet wird, steht von selbst auf „Im Einsatz“.',
       },
       {
         ...at(330, 913),
         titel: 'Fahrzeug aus den Stammdaten',
-        text: 'Fahrzeug wählen, und Wache, Funkrufname und Sitzplätze sind schon ausgefüllt.',
+        text: 'Tippen filtert die Fahrzeuge aus den Stammdaten. Ist eines gewählt, sind Wache, Funkrufname, Typ und Sitzplätze schon ausgefüllt.',
       },
     ],
   },
@@ -249,12 +281,12 @@ export const ANSICHTEN: Ansicht[] = [
     alt: 'Kontakte-Tab mit der Einsatzgruppe aus den Stammdaten: Name, Rolle, Funkrufname, Zuständigkeit und Telefon',
     text:
       'Das Telefonbuch der Feuerwehr, direkt aus euren Stammdaten: wer, in welcher Rolle, ' +
-      'wie erreichbar – und wofür er oder sie zuständig ist.',
+      'wie erreichbar – und wofür er oder sie zuständig ist. Fahrzeuge mit Telefon oder E-Mail stehen mit drin.',
     hotspots: [
       {
         ...at(582, 152),
         titel: 'Suche',
-        text: 'Findet, wen ihr sucht – über Name, Rolle, Funkrufname oder Zuständigkeit.',
+        text: 'Findet, wen ihr sucht – über Name, Funktion, Zuständigkeit oder Nummer.',
       },
       {
         ...at(300, 213),
@@ -262,14 +294,14 @@ export const ANSICHTEN: Ansicht[] = [
         text: 'Die Zeile einer Einsatzkraft: Name, Rolle und Funkrufname, genau wie der Bericht sie kennt.',
       },
       {
-        ...at(653, 234),
+        ...at(420, 250),
         titel: 'Zuständigkeit',
         text: 'Wofür jemand zuständig ist – und der Text, den die Suche als Treffer markiert.',
       },
       {
         ...at(1179, 224),
         titel: 'Anrufen',
-        text: 'Ein Klick wählt die Nummer in der Telefon-App des Rechners. Die Nummern bleiben auf euren Geräten.',
+        text: 'Ein Klick wählt die Nummer in der Telefon-App des Rechners, der Briefumschlag schreibt eine E-Mail. Die Nummern bleiben auf euren Geräten.',
       },
     ],
   },
@@ -278,7 +310,7 @@ export const ANSICHTEN: Ansicht[] = [
     kurz: 'Funktionen',
     titel: 'Funktionen',
     phase: 'im',
-    alt: 'Führung und Funktionen: Einsatzleiter und Atemschutzüberwachung mit Name, Funkrufname, Handynummer und Beginn',
+    alt: 'Funktionen: Einsatzleiter, Atemschutzüberwachung und zwei Einsatzabschnittsleiter mit Abschnitt, Name, Funkrufname, Handynummer und Beginn',
     text:
       'Wer führt, wer überwacht den Atemschutz, wer leitet welchen Abschnitt – ' +
       'und wie sind alle erreichbar? Wechselt eine Funktion, bleibt die Übergabe dokumentiert.',
@@ -286,7 +318,7 @@ export const ANSICHTEN: Ansicht[] = [
       {
         ...at(265, 255),
         titel: 'Funktion',
-        text: 'EL, Abschnittsleiter, AS-Überwachung und alle weiteren Rollen aus euren Stammdaten.',
+        text: 'EL, EAL, AS-Überwachung und alle weiteren Rollen aus euren Stammdaten, jede auf Wunsch einem Abschnitt zugeordnet.',
       },
       {
         ...at(1214, 255),
@@ -296,17 +328,97 @@ export const ANSICHTEN: Ansicht[] = [
       {
         ...at(1420, 255),
         titel: 'Von – bis',
-        text: 'Jede Funktion hat einen Beginn und nach der Übergabe ein Ende.',
+        text: 'Jede Funktion hat einen Beginn und ein Ende – nach einer Übergabe oder ohne Nachfolger über BEENDEN.',
       },
       {
         ...at(1621, 296),
-        titel: 'Übertrag',
-        text: 'Übergibt die Funktion an die nächste Person. Die bisherige Zuweisung wird mit Uhrzeit beendet, die neue beginnt.',
+        titel: 'Übertragen',
+        text: 'Übergibt die Funktion an die nächste Person. Die bisherige Zuweisung wird mit Uhrzeit beendet, die neue beginnt. Ein Tippfehler dagegen ist ein Fall für BEARBEITEN.',
       },
       {
         ...at(1684, 206),
         titel: 'Beendete Funktionen',
         text: 'Zeigt, wer eine Funktion vorher hatte.',
+      },
+    ],
+  },
+  {
+    id: 'fuehrung',
+    kurz: 'Organisation',
+    titel: 'Führungsorganisation',
+    phase: 'im',
+    alt: 'Führungsorganisation als Tafel: Einsatzleitung Feuerwehr mit Lageführung, daneben die Einsatzleitung Rettungsdienst, darunter zwei Abschnitte und eine Bereitstellung',
+    text:
+      'Die Führungsstruktur des Einsatzes als Tafel nach FwDV 100: Einsatzleitung, Abschnitte und ' +
+      'Bereitstellung, mit Leitern, Fahrzeugen und Funkgruppen. Einheiten und Abschnitte zieht ihr ' +
+      'mit der Maus an ihren Platz.',
+    hotspots: [
+      {
+        ...at(318, 206),
+        titel: 'Kanal zur ILS',
+        text: 'Über welchen Kanal der ELW die ILS erreicht. Er steht auch im Bericht.',
+      },
+      {
+        ...at(277, 304),
+        titel: 'Lageführung',
+        text: 'Zeigt, welche Einsatzleitung die Lage führt. Partner wie der Rettungsdienst stehen daneben.',
+      },
+      {
+        ...at(400, 508),
+        titel: 'Führungsfahrzeug',
+        text: 'Standort, Fahrzeug, Rufname und Telefon der Einsatzleitung. Ein Fahrzeug, das ihr auf die Einsatzleitung zieht, wird ihr Führungsfahrzeug.',
+      },
+      {
+        ...at(400, 574),
+        titel: 'Funkgruppen-Abgleich',
+        text: 'TMO- und DMO-Funkgruppen jeder Führungsstelle. Fehlt eine gemeinsame mit der übergeordneten Stelle, markiert Lagebuch das orange.',
+      },
+      {
+        ...at(333, 743),
+        titel: 'Abschnitte',
+        text: 'Jeder Abschnitt mit Auftrag, EAL, Melder und Einheiten. Ein Fahrzeug, das hier landet, steht in den Kräften auf „Im Einsatz“.',
+      },
+    ],
+  },
+  {
+    id: 'lagekarte',
+    kurz: 'Lagekarte',
+    titel: 'Lagekarte',
+    phase: 'im',
+    alt: 'Lagekarte mit Einsatzstelle, drei Fahrzeugen als taktische Zeichen, Hydranten und Löschwasserentnahmestellen, rechts Einsatzort, Bereitstellungsraum und Einheiten',
+    text:
+      'Die Karte des Einsatzes, auch ohne Netz: aus einem Kartenpaket, das ihr vorher für euren ' +
+      'Landkreis ladet. Darauf die Einsatzstelle, die Fahrzeuge als taktische Zeichen und das Löschwasser.',
+    hotspots: [
+      {
+        ...at(380, 224),
+        titel: 'Adresssuche',
+        text: 'Findet Straßen offline im Kartenpaket, auch mit nur einem Wort des Namens.',
+      },
+      {
+        ...at(902, 540),
+        titel: 'Einsatzstelle',
+        text: 'Die Nadel „ESt“ steht auf der Adresse aus den Einsatzdaten. EINSATZORT VERSETZEN rückt sie zurecht.',
+      },
+      {
+        ...at(437, 622),
+        titel: 'Taktische Zeichen',
+        text: 'Jede Einheit als Zeichen nach DV 102 mit Funkrufname. Der Punkt am Ende der Linie zeigt, wo das Fahrzeug steht; das Zeichen lässt sich daneben schieben.',
+      },
+      {
+        ...at(1052, 606),
+        titel: 'Löschwasser',
+        text: 'Hydranten, Saugstellen, Brunnen und Zisternen mit Nennweite oder Volumen. Die Farbe sagt, woher das Wasser kommt.',
+      },
+      {
+        ...at(1686, 303),
+        titel: 'Bereitstellungsräume',
+        text: 'Bereitstellungsräume aus der Organisation lassen sich auf der Karte platzieren.',
+      },
+      {
+        ...at(1830, 916),
+        titel: 'Ebenen importieren',
+        text: 'GeoJSON-Dateien, etwa eine DWD-Ausbreitungsprognose, kommen als eigene Ebene dazu und werden mit dem Einsatz gespeichert.',
       },
     ],
   },
@@ -317,11 +429,11 @@ export const ANSICHTEN: Ansicht[] = [
     phase: 'im',
     alt: 'Atemschutzüberwachung mit drei Trupps, einem roten Rückzugsalarm und einer fälligen Druckabfrage',
     text:
-      'Einsatzzeit, Druckabfragen und Rückzug für jeden Trupp. Was fällig ist, meldet sich – ' +
-      'mit Banner, Sprachansage und Sirene, laut genug für den ELW.',
+      'Einsatzzeit, Druckabfragen und Rückzug für jeden Trupp, benannt nach Funkrufname und Trupp-Art. ' +
+      'Was fällig ist, meldet sich – mit Banner, Sprachansage und Sirene, laut genug für den ELW.',
     hotspots: [
       {
-        ...at(1000, 190),
+        ...at(1000, 88),
         titel: 'Rückzugsalarm',
         text: 'Einsatzzeit erreicht oder Rückzugsdruck unterschritten: rotes Banner, Sirene und Sprachansage, bis jemand quittiert.',
       },
@@ -343,10 +455,10 @@ export const ANSICHTEN: Ansicht[] = [
       {
         ...at(1760, 375),
         titel: 'Druck und Rückzug',
-        text: 'Neuen Druck eintragen und bestätigen oder den Trupp zurückziehen. Jede Druckkontrolle steht mit Uhrzeit im ETB.',
+        text: 'Neuen Druck und den Ort des Trupps eintragen und bestätigen oder den Trupp zurückziehen. Jede Druckabfrage steht mit Uhrzeit und Ort im ETB.',
       },
       {
-        ...at(866, 913),
+        ...at(1448, 920),
         titel: 'Bereitstellen',
         text: 'Einen neuen Trupp anlegen: Funkrufname, Trupp-Art, Truppführer, Truppmann, Einstiegsdruck, Einsatzzeit und Abfrage-Intervall.',
       },
@@ -363,7 +475,7 @@ export const ANSICHTEN: Ansicht[] = [
       'Timer. Wird eine Aufgabe fällig, sagt Lagebuch es an; korrigieren lässt sie sich jederzeit.',
     hotspots: [
       {
-        ...at(592, 360),
+        ...at(544, 404),
         titel: 'Fällig',
         text: 'Der Timer ist abgelaufen: Die Aufgabe steht rot in der Liste, und Lagebuch sagt sie an.',
       },
@@ -373,66 +485,66 @@ export const ANSICHTEN: Ansicht[] = [
         text: 'Zwei getrennte Einschätzungen, damit das Dringende nicht das Wichtige verdrängt.',
       },
       {
-        ...at(612, 402),
+        ...at(560, 446),
         titel: 'Timer',
         text: 'Läuft im Hintergrund weiter, auch wenn ihr gerade in einer anderen Ansicht seid.',
       },
       {
         ...at(1873, 403),
         titel: 'Korrigieren',
-        text: 'Der Stift (oder Enter/F2 auf der Zeile) öffnet die Aufgabe zum Korrigieren: Wichtigkeit, Dringlichkeit, Zugeteilt an und Text – und +5 MIN schiebt sie fünf Minuten auf.',
+        text: 'Der Stift (oder Enter/F2 auf der Zeile) öffnet die Aufgabe zum Korrigieren: Wichtigkeit, Dringlichkeit, Zugeteilt an, Text und die Minuten bis zur Erinnerung – und +5 MIN schiebt sie fünf Minuten auf.',
       },
       {
-        ...at(1760, 270),
+        ...at(1760, 312),
         titel: 'Offen, erledigt, alle',
         text: 'Abgehakte Aufgaben verschwinden aus dem Blick, bleiben aber erhalten.',
       },
       {
         ...at(700, 913),
         titel: 'Neue Aufgabe',
-        text: 'Wichtigkeit, Dringlichkeit, Zuständigen und Timer in Minuten eintragen – oder die Aufgabe direkt aus einem ETB-Eintrag anlegen.',
+        text: 'Wichtigkeit, Dringlichkeit, Zuständigen und Timer in Minuten eintragen – oder die Aufgabe direkt aus einem ETB-Eintrag anlegen, mit dem sie verknüpft bleibt.',
       },
     ],
   },
   {
     id: 'co-messung',
-    kurz: 'CO-Messung',
-    titel: 'CO-Messprotokoll',
+    kurz: 'Gasmessung',
+    titel: 'Gasmessprotokoll',
     phase: 'im',
-    alt: 'CO-Messprotokoll für die Hauptstraße 12 mit drei Stockwerken zu je zwei Wohnungen, eine davon mit 120 ppm rot markiert',
+    alt: 'Gasmessprotokoll für die Hauptstraße 12 mit drei Stockwerken zu je zwei Wohnungen, eine davon mit 120 ppm rot markiert',
     text:
-      'Haus, Stockwerk, Wohnung – aufgebaut wie das Gebäude vor Ort. Für jede Wohnung gibt es ' +
-      'eine Messreihe mit Uhrzeit, und jede Messung steht auch im ETB und im Bericht.',
+      'Haus, Stockwerk, Wohnung – aufgebaut wie das Gebäude vor Ort. Für jede Wohnung gibt es eine ' +
+      'Messreihe mit Uhrzeit, für bis zu acht Gase, und jede Messung steht auch im Bericht.',
     hotspots: [
       {
-        ...at(600, 375),
+        ...at(376, 420),
         titel: 'Messwert mit Gefahrenfarbe',
-        text: '120 ppm färben die Wohnung rot. Hier wurde dreimal gemessen: 120, dann 40 und nach dem Lüften 5 ppm. Der ganze Verlauf bleibt erhalten.',
+        text: '120 ppm färben die Wohnung rot. Einheit und Grenzwerte jedes Gases kommen aus der Messgase-Liste eurer Stammdaten, und der ganze Verlauf bleibt erhalten.',
       },
       {
-        ...at(430, 311),
+        ...at(420, 346),
         titel: 'Fortschritt',
         text: 'Zeigt, wie viele Einheiten durchsucht, betroffen und noch offen sind – als Zahl und als Balken.',
       },
       {
-        ...at(340, 535),
+        ...at(352, 496),
         titel: 'Türmarkierung',
         text: '„/“ heißt offen, „×“ durchsucht, der rote Punkt betroffen. Wie mit Kreide an der Tür.',
       },
       {
-        ...at(298, 372),
+        ...at(234, 400),
         titel: 'Stockwerk',
         text: 'Durchsuchte Wohnungen je Stockwerk auf einen Blick. Weitere Ober- und Untergeschosse lassen sich jederzeit ergänzen.',
       },
       {
-        ...at(1690, 303),
+        ...at(1690, 346),
         titel: 'Filter',
         text: 'Nur die offenen oder nur die betroffenen Wohnungen zeigen – bei großen Gebäuden der schnellste Weg.',
       },
       {
         ...at(655, 913),
         titel: 'Mehrere Häuser',
-        text: 'Ein Einsatz kann mehrere Gebäude umfassen, jedes mit eigenem Aufbau.',
+        text: 'Ein Einsatz kann mehrere Gebäude umfassen, jedes mit eigenem Aufbau. Ein Objekt aus den Stammdaten bringt Geschosse und Wohnungen gleich mit.',
       },
     ],
   },
@@ -441,30 +553,72 @@ export const ANSICHTEN: Ansicht[] = [
     kurz: 'Beteiligte',
     titel: 'Beteiligte',
     phase: 'im',
-    alt: 'Beteiligte-Tab mit den Karten der Menschen des Einsatzes: Name, Telefon und Notiz, oben die Überschrift BETEILIGTE',
+    alt: 'Beteiligte-Tab mit drei Personen: Name, Telefon, Aufenthaltsort, Wohnung und Notiz, darüber das Suchfeld',
     text:
-      'Wer an diesem Einsatz hängt, steht hier: eine Karte pro Person mit Telefon und einer ' +
-      'Notiz. Die Einträge lassen sich direkt in der Karte korrigieren.',
+      'Wer an diesem Einsatz hängt, steht hier: eine Karte pro Person mit Telefon, Aufenthaltsort, ' +
+      'Wohnung und Notiz. Die Einträge lassen sich direkt in der Karte korrigieren, die Suche findet sie wieder.',
     hotspots: [
       {
-        ...at(372, 367),
+        ...at(600, 316),
+        titel: 'Suche',
+        text: 'Findet Beteiligte über Name, Telefon, Notiz oder Aufenthaltsort.',
+      },
+      {
+        ...at(400, 384),
         titel: 'Name',
         text: 'Eine Karte pro Person an diesem Einsatz. Der Name ist direkt in der Karte änderbar.',
       },
       {
-        ...at(365, 409),
+        ...at(1252, 384),
         titel: 'Telefon',
         text: 'Zum Erreichen der Person, wenn sie später gebraucht wird.',
       },
       {
-        ...at(480, 450),
+        ...at(480, 428),
+        titel: 'Aufenthaltsort und Wohnung',
+        text: 'Wo die Person jetzt ist, etwa bei der Nachbarin oder im RTW, und in welcher Wohnung der Gasmessung sie gefunden wurde. Beides steht auch im Bericht.',
+      },
+      {
+        ...at(480, 470),
         titel: 'Notiz',
         text: 'Was die Person angeht: „Bewohnerin 2. OG, über DLK gerettet“, „Polizei vor Ort“, …',
       },
       {
-        ...at(1853, 368),
+        ...at(1852, 386),
         titel: 'Entfernen',
         text: 'Nimmt eine Karte aus diesem Einsatz – die Daten bleiben in der Historie sichtbar.',
+      },
+    ],
+  },
+  {
+    id: 'ausgabe',
+    kurz: 'Ausgabe',
+    titel: 'Ausgabeliste',
+    phase: 'im',
+    alt: 'Ausgabeliste mit drei ausgegebenen Geräten, zwei davon noch nicht zurück',
+    text:
+      'Wer hat welches Funkgerät, welche Weste, welches Fernglas? Jede Ausgabe steht mit Uhrzeit hier, ' +
+      'und was noch draußen ist, bleibt markiert, bis es zurückkommt.',
+    hotspots: [
+      {
+        ...at(1827, 306),
+        titel: 'Noch draußen',
+        text: 'Wie viele Geräte gerade ausgegeben und noch nicht zurück sind.',
+      },
+      {
+        ...at(1816, 382),
+        titel: 'Zurück',
+        text: 'Ein Klick nimmt das Gerät zurück. Ausgabe- und Rückgabezeit bleiben stehen.',
+      },
+      {
+        ...at(335, 908),
+        titel: 'Gerät aus den Stammdaten',
+        text: 'Die Geräteliste der Stammdaten kennt auch die Stückzahl. Sollen mehr hinaus, als es gibt, fragt Lagebuch nach.',
+      },
+      {
+        ...at(540, 908),
+        titel: 'Ausgegeben an',
+        text: 'Schlägt Beteiligte und Kontakte vor und übernimmt ihre Telefonnummer. Jeder andere Name geht auch.',
       },
     ],
   },
@@ -473,7 +627,7 @@ export const ANSICHTEN: Ansicht[] = [
     kurz: 'PDF-Bericht',
     titel: 'PDF-Bericht',
     phase: 'nach',
-    alt: 'Dialog „PDF exportieren“ mit acht wählbaren Abschnitten, im Hintergrund das Einsatztagebuch',
+    alt: 'Dialog „PDF exportieren“ mit 13 wählbaren Abschnitten, im Hintergrund das Einsatztagebuch',
     text:
       'Ein Klick, und der Einsatzbericht liegt als PDF auf dem Rechner – fertig für die Akte und ' +
       'die Kreisbrandinspektion. Ihr entscheidet, welche Abschnitte hineingehören.',
@@ -481,7 +635,7 @@ export const ANSICHTEN: Ansicht[] = [
       {
         ...at(787, 505),
         titel: 'Abschnitte wählen',
-        text: 'Checkliste, ETB, Funktionen, Kräfte, Aufgaben, Atemschutz, CO-Messprotokoll – einzeln an- und abwählbar.',
+        text: 'Checkliste, ETB, Messungen, Lagemeldungen, Funktionen, Führungsorganisation, Kräfte, Beteiligte, Ausgabeliste, Aufgaben, Atemschutz, Gasmessprotokoll – einzeln an- und abwählbar.',
       },
       {
         ...at(787, 758),
