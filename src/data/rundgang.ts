@@ -70,12 +70,12 @@ export const ANSICHTEN: Ansicht[] = [
         text: 'Legt fest, welche Bereiche die Seitenleiste im Einsatz zeigt und in welcher Reihenfolge. Nur das ETB lässt sich nicht abschalten.',
       },
       {
-        ...at(205, 611),
+        ...at(205, 983),
         titel: 'Eigene Checklisten',
         text: 'Beliebig viele Listen, jede mit Namen und Pflichtpunkten. Über „+ Neue Checkliste“ kommt die nächste dazu.',
       },
       {
-        ...at(1583, 76),
+        ...at(1583, 42),
         titel: 'Importieren und Exportieren',
         text: 'Die Stammdaten sind eine JSON-Datei. Einmal pflegen, exportieren und auf jedem ELW-Laptop importieren.',
       },
@@ -183,7 +183,7 @@ export const ANSICHTEN: Ansicht[] = [
       'Systemereignisse wie ein Rückzugsalarm oder eine CO-Messung landen hier automatisch.',
     hotspots: [
       {
-        ...at(475, 240),
+        ...at(475, 259),
         titel: 'Richtung',
         text: 'Eingang, Ausgang oder intern – so bleibt nachvollziehbar, wer wem was gemeldet hat.',
       },
@@ -193,17 +193,17 @@ export const ANSICHTEN: Ansicht[] = [
         text: 'Richtung, Von, An, Eintrag – Enter, und die Meldung steht. Ganz ohne Maus.',
       },
       {
-        ...at(1202, 913),
+        ...at(1064, 913),
         titel: 'Hinzufügen & Aufgabe',
         text: 'Macht aus der Meldung gleich eine Aufgabe, etwa aus „Nachforderung 1 LF“ den Auftrag, die Anfahrt zu verfolgen.',
       },
       {
-        ...at(1832, 240),
+        ...at(1832, 299),
         titel: 'Korrigieren mit Historie',
         text: 'Ein Eintrag lässt sich nachträglich ändern, das Original bleibt sichtbar. Nichts verschwindet unbemerkt.',
       },
       {
-        ...at(1693, 150),
+        ...at(1693, 208),
         titel: 'Systemmeldungen',
         text: 'Blendet die automatischen Einträge aus, wenn ihr nur die Funksprüche lesen wollt.',
       },
@@ -220,17 +220,17 @@ export const ANSICHTEN: Ansicht[] = [
       'Die Gesamtstärke habt ihr oben immer im Blick.',
     hotspots: [
       {
-        ...at(1745, 160),
+        ...at(1650, 217),
         titel: 'Gesamtstärke',
         text: 'Zugführer / Gruppenführer / Mannschaft / gesamt, daneben die Zahl der Atemschutzgeräteträger.',
       },
       {
-        ...at(986, 261),
+        ...at(1147, 318),
         titel: 'Stärke ändern',
         text: 'Steigt jemand um, korrigiert ihr die Stärke. Jede Änderung bleibt in der Historie.',
       },
       {
-        ...at(1260, 262),
+        ...at(1420, 320),
         titel: 'Status',
         text: 'Alarmiert, auf Anfahrt, im Einsatz, abgerückt – welche Status es gibt, legen eure Stammdaten fest.',
       },
@@ -284,27 +284,27 @@ export const ANSICHTEN: Ansicht[] = [
       'und wie sind alle erreichbar? Wechselt eine Funktion, bleibt die Übergabe dokumentiert.',
     hotspots: [
       {
-        ...at(300, 240),
+        ...at(265, 255),
         titel: 'Funktion',
         text: 'EL, Abschnittsleiter, AS-Überwachung und alle weiteren Rollen aus euren Stammdaten.',
       },
       {
-        ...at(1537, 240),
+        ...at(1214, 255),
         titel: 'Handynummer',
         text: 'Für den Rückruf, wenn der Funk nicht reicht. Sie bleibt auf euren Geräten und steht in eurem Bericht.',
       },
       {
-        ...at(1726, 240),
+        ...at(1420, 255),
         titel: 'Von – bis',
         text: 'Jede Funktion hat einen Beginn und nach der Übergabe ein Ende.',
       },
       {
-        ...at(1835, 240),
+        ...at(1621, 296),
         titel: 'Übertrag',
         text: 'Übergibt die Funktion an die nächste Person. Die bisherige Zuweisung wird mit Uhrzeit beendet, die neue beginnt.',
       },
       {
-        ...at(1684, 150),
+        ...at(1684, 206),
         titel: 'Beendete Funktionen',
         text: 'Zeigt, wer eine Funktion vorher hatte.',
       },
@@ -484,12 +484,12 @@ export const ANSICHTEN: Ansicht[] = [
         text: 'Checkliste, ETB, Funktionen, Kräfte, Aufgaben, Atemschutz, CO-Messprotokoll – einzeln an- und abwählbar.',
       },
       {
-        ...at(787, 661),
+        ...at(787, 758),
         titel: 'Angehängte Dateien',
         text: 'Fotos und PDFs aus dem Einsatz werden in den Bericht eingebettet. Jedes angehängte PDF bekommt eine Deckseite.',
       },
       {
-        ...at(828, 719),
+        ...at(828, 816),
         titel: 'Exportieren',
         text: 'Lagebuch merkt sich, wohin der Einsatz zuletzt exportiert wurde.',
       },
