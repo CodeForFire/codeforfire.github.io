@@ -211,7 +211,7 @@ export const ANSICHTEN: Ansicht[] = [
       {
         ...at(1790, 208),
         titel: 'Filter',
-        text: 'Blendet die automatischen Einträge aus, wenn ihr nur die Funksprüche lesen wollt – oder zeigt nur die Lagemeldungen.',
+        text: 'Blendet die automatischen Einträge aus, wenn ihr nur die Funksprüche lesen wollt – oder zeigt nur die Lagemeldungen. Messwerte sind von Haus aus ausgeblendet und stehen gesammelt im Bericht.',
       },
       {
         ...at(437, 152),
@@ -279,17 +279,17 @@ export const ANSICHTEN: Ansicht[] = [
         text: 'Welche Einsatzleitung die Lage führt, wenn mehrere Organisationen vor Ort sind.',
       },
       {
-        ...at(390, 545),
+        ...at(400, 508),
         titel: 'Führungsstelle',
         text: 'Standort, Führungsfahrzeug, Rufname und Funkgruppen der Einsatzleitung. Jede Führungsstelle kann bis zu drei TMO- und drei DMO-Gruppen führen.',
       },
       {
-        ...at(345, 770),
+        ...at(342, 797),
         titel: 'Funkgruppen-Abgleich',
         text: 'Der Haken zeigt eine Funkgruppe, die die Stelle mit der übergeordneten teilt. Fehlt eine gemeinsame, warnt die Karte in Orange.',
       },
       {
-        ...at(333, 707),
+        ...at(333, 743),
         titel: 'Abschnitt',
         text: 'Mit Auftrag, Abschnittsleiter und Melder. Abschnitte lassen sich ziehen, unterordnen und umsortieren.',
       },
@@ -299,7 +299,7 @@ export const ANSICHTEN: Ansicht[] = [
         text: 'Fahrzeuge an der Griffleiste in einen anderen Abschnitt ziehen – der Status zieht mit, und Strg+Z macht es ein paar Sekunden lang rückgängig.',
       },
       {
-        ...at(1025, 707),
+        ...at(1025, 743),
         titel: 'Bereitstellung',
         text: 'Nachrückende Kräfte sammeln, mit Summe der Stärke. Wer hier steht, hat den Status Bereitstellungsraum.',
       },
@@ -708,7 +708,7 @@ export const ANSICHTEN: Ansicht[] = [
     kurz: 'PDF-Bericht',
     titel: 'PDF-Bericht',
     phase: 'nach',
-    alt: 'Dialog „PDF exportieren“ mit zwölf wählbaren Abschnitten, im Hintergrund das Einsatztagebuch',
+    alt: 'Dialog „PDF exportieren“ mit 13 wählbaren Abschnitten, im Hintergrund das Einsatztagebuch',
     text:
       'Ein Klick, und der Einsatzbericht liegt als PDF auf dem Rechner – fertig für die Akte und ' +
       'die Kreisbrandinspektion. Ihr entscheidet, welche Abschnitte hineingehören.',
@@ -716,15 +716,15 @@ export const ANSICHTEN: Ansicht[] = [
       {
         ...at(870, 465),
         titel: 'Abschnitte wählen',
-        text: 'Checkliste, ETB, Lagemeldungen, Funktionen, Führungsorganisation, Kräfte, Beteiligte, Ausgabeliste, Aufgaben, Atemschutz, Gasmessprotokoll – einzeln an- und abwählbar.',
+        text: 'Checkliste, ETB, Messungen, Lagemeldungen, Funktionen, Führungsorganisation, Kräfte, Beteiligte, Ausgabeliste, Aufgaben, Atemschutz, Gasmessprotokoll – einzeln an- und abwählbar.',
       },
       {
-        ...at(866, 739),
+        ...at(787, 758),
         titel: 'Angehängte Dateien',
         text: 'Fotos und PDFs aus dem Einsatz werden in den Bericht eingebettet. Jedes angehängte PDF bekommt eine Deckseite.',
       },
       {
-        ...at(828, 797),
+        ...at(828, 816),
         titel: 'Exportieren',
         text: 'Lagebuch merkt sich, wohin der Einsatz zuletzt exportiert wurde.',
       },
