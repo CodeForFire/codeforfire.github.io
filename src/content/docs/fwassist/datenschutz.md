@@ -17,8 +17,8 @@ ausdrücklich **keine Rechtsberatung**.
   Was im Buchstabieralphabet eingetippt wird — das kann auch ein Name sein —,
   verarbeitet die App nur im Arbeitsspeicher, um es zu buchstabieren;
   gespeichert wird es nicht. Nur was du selbst ins TUIS-Formular einträgst,
-  etwa den Namen und die Rückrufnummer des Anrufers, speichert die App – auf
-  dem Handy, bis du es löschst.
+  etwa eine Rückrufnummer oder Angaben zu betroffenen Personen, speichert die
+  App – auf dem Handy, bis du es löschst.
 - **Vier Berechtigungen:** Internet, Standort, Vibration und Kamera. Wofür,
   steht [unten](#berechtigungen). Ins Internet geht die App nur, wenn du
   Kartenpakete für die Hydrantenkarte oder die Dokumente deiner Wehr lädst; den
@@ -48,8 +48,8 @@ App ein paar Einstellungen im privaten Speicher der App auf dem Handy:
 
 Bis auf das TUIS-Formular bezieht sich nichts davon auf eine Person. Die Einsatzstelle ist der Punkt,
 den du selbst auf die Karte tippst, nicht der Standort des Handys; sie verlässt
-das Handy nicht. Was du im TUIS-Formular einträgst, kann ein Name oder eine
-Telefonnummer sein, etwa die des Anrufers; es bleibt ebenfalls auf dem Handy. Das Wort, das im
+das Handy nicht. Was du im TUIS-Formular einträgst, kann eine Rückrufnummer oder
+eine Angabe zu betroffenen Personen sein; es bleibt ebenfalls auf dem Handy. Das Wort, das im
 Buchstabieralphabet eingegeben wird, und die Zeit der Stoppuhr werden nicht
 gespeichert: Sie liegen nur im Arbeitsspeicher und sind fort, sobald Android
 die App beendet.
