@@ -13,9 +13,12 @@ ausdrücklich **keine Rechtsberatung**.
 
 - **Kein Konto, keine Anmeldung, kein Server.** CodeForFire betreibt keinen
   Dienst, an den etwas fließen könnte, und erhält keinerlei Daten.
-- **Keine Namen, Telefonnummern oder Kontakte.** Was im Buchstabieralphabet
-  eingetippt wird — das kann auch ein Name sein —, verarbeitet die App nur im
-  Arbeitsspeicher, um es zu buchstabieren; gespeichert wird es nicht.
+- **Kein Zugriff auf Kontakte, keine Namen oder Telefonnummern von sich aus.**
+  Was im Buchstabieralphabet eingetippt wird — das kann auch ein Name sein —,
+  verarbeitet die App nur im Arbeitsspeicher, um es zu buchstabieren;
+  gespeichert wird es nicht. Nur was du selbst ins TUIS-Formular einträgst,
+  etwa den Namen und die Rückrufnummer des Anrufers, speichert die App – auf
+  dem Handy, bis du es löschst.
 - **Vier Berechtigungen:** Internet, Standort, Vibration und Kamera. Wofür,
   steht [unten](#berechtigungen). Ins Internet geht die App nur, wenn du
   Kartenpakete für die Hydrantenkarte oder die Dokumente deiner Wehr lädst; den
@@ -38,12 +41,12 @@ App ein paar Einstellungen im privaten Speicher der App auf dem Handy:
 | Kennzeichnungen | welche Gruppe gewählt ist (Warntafel, Gefahrzettel, …) |
 | Strahlenschutz | die eingegebenen Zahlen und welche Rechnung gewählt ist |
 | Sandsack (ab Version 0.3.0) | die eingegebenen Zahlen |
-| Dokumente (ab Version 0.5.0) | die Links der Nextcloud-Freigaben deiner Wehren und die daraus geladenen Dateien (nur PDF, Bilder und Videos), bis du eine Wehr entfernst; dazu, welcher Reiter gewählt ist |
+| Dokumente (ab Version 0.5.0) | die Links der Nextcloud-Freigaben deiner Wehren, bis du eine Wehr entfernst; die daraus geladenen Dateien (nur PDF, Bilder und Videos), bis du die Wehr entfernst oder eine Datei beim Aktualisieren nicht mehr in der Freigabe steht; dazu, welcher Reiter gewählt ist |
 | TUIS (ab Version 0.5.0) | was du im Formular für den Anruf einträgst und welche Angaben abgehakt sind, bis du es löschst; dazu, welcher Reiter gewählt ist |
 | ZMZ (ab Version 0.5.0) | welcher Reiter und welche Taschenkarte gewählt sind |
 | Einstellungen | welche Helfer ein eigenes Symbol haben und in welcher Reihenfolge die Helfer stehen |
 
-Nichts davon bezieht sich auf eine Person. Die Einsatzstelle ist der Punkt,
+Bis auf das TUIS-Formular bezieht sich nichts davon auf eine Person. Die Einsatzstelle ist der Punkt,
 den du selbst auf die Karte tippst, nicht der Standort des Handys; sie verlässt
 das Handy nicht. Was du im TUIS-Formular einträgst, kann ein Name oder eine
 Telefonnummer sein, etwa die des Anrufers; es bleibt ebenfalls auf dem Handy. Das Wort, das im
@@ -98,8 +101,10 @@ CodeForFire hat darauf keinen Zugriff.
 Ab Version 0.3.0 sichert Android die Einsatzstelle und die Kartenpakete dabei
 nicht mit, ab Version 0.5.0 ebenso die Dokumente und das TUIS-Formular; sie
 bleiben auf dem Handy. Bei einer direkten Übertragung auf ein neues eigenes
-Handy kommen die Kartenpakete und die Dokumente mit; die Einsatzstelle und das
-TUIS-Formular bleiben auch dann auf dem alten Handy.
+Handy kommen ab Android 12 die Kartenpakete und die Dokumente mit; auf
+Android 11 und älter bleiben auch sie auf dem alten Handy und werden neu
+geladen. Die Einsatzstelle und das TUIS-Formular bleiben in jedem Fall auf dem
+alten Handy.
 
 ## Google Play
 
