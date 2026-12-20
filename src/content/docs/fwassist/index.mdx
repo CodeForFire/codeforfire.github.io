@@ -1,6 +1,6 @@
 ---
 title: FwAssist
-description: Kleine Werkzeuge für Feuerwehrangehörige auf dem Android-Handy – Stoppuhr, Buchstabieralphabet, Schaummittel, RTH-Landeplatz, Dekon-Platz. Offline, ohne Konto, Open Source.
+description: Kleine Werkzeuge für Feuerwehrangehörige auf dem Android-Handy – Hydrantenkarte, Kennzeichnungen, Schaummittel, TUIS, Dokumente der Wehr und mehr. Offline, ohne Konto, Open Source.
 template: splash
 hero:
   tagline: Kleine Helfer für die Hosentasche. Offline. Open Source.
@@ -8,50 +8,66 @@ hero:
     alt: FwAssist
     file: ../../../assets/fwassist-icon.png
   actions:
-    - text: Herunterladen
+    - text: Bei Google Play
+      link: https://play.google.com/store/apps/details?id=de.codeforfire.fwassist
+      icon: external
+    - text: APK herunterladen
       link: '#installation'
-      icon: right-arrow
+      variant: minimal
     - text: Die Helfer
       link: '#die-helfer'
       variant: minimal
 ---
 
 import { Image } from 'astro:assets'
-import uebersicht from '../../../assets/fwassist/screenshots/01-uebersicht.png'
-import funkalphabet from '../../../assets/fwassist/screenshots/04-funkalphabet.png'
-import schaummittel from '../../../assets/fwassist/screenshots/05-schaummittel.png'
-import rth from '../../../assets/fwassist/screenshots/06-rth-landeplatz-tag.png'
-import dekon from '../../../assets/fwassist/screenshots/09-dekon-stufe-2.png'
+import hydrantenkarte from '../../../assets/fwassist/screenshots/12-hydrantenkarte-naechste.png'
+import kennzeichnungen from '../../../assets/fwassist/screenshots/15-kennzeichnungen-nummer.png'
+import tuis from '../../../assets/fwassist/screenshots/37-tuis-stufen.png'
+import deich from '../../../assets/fwassist/screenshots/40-sandsack-deichverteidigung.png'
+import zmz from '../../../assets/fwassist/screenshots/34-zmz-kolonne.png'
 
 FwAssist ist eine Android-App mit kleinen Werkzeugen für Feuerwehrangehörige.
 Jedes Werkzeug – ein *Helfer* – macht genau eine Sache, funktioniert ohne Netz
 und lässt sich mit einem eigenen Symbol direkt vom Startbildschirm öffnen.
 
-:::note[FwAssist 0.1.0 ist da]
-Die erste Version mit allen fünf Helfern – was drin ist, steht im
-[Changelog](https://github.com/CodeForFire/FwAssist/blob/v0.1.0/CHANGELOG.md).
-FwAssist ist noch vor 1.0, es kann sich also noch einiges ändern. Ein Eintrag
-im Play Store ist in Vorbereitung. Probiert es aus und sagt uns, was fehlt oder
-nicht passt.
+:::note[FwAssist 0.5.0 ist da – jetzt auch bei Google Play]
+Drei neue Helfer: **Dokumente** hält die Unterlagen eurer Wehr offline bereit,
+**ZMZ** bringt die Taschenkarten für Einsätze mit der Bundeswehr, und **TUIS**
+zeigt, wie ihr die Chemie-Werkfeuerwehren anfordert. Sandsack hat einen Reiter
+Deichverteidigung, und die Hydrantenkarte nummeriert die nächsten Hydranten und
+wartet auf einen genauen Standort. Alles Weitere steht im
+[Changelog](https://github.com/CodeForFire/FwAssist/blob/v0.5.0/CHANGELOG.md).
+FwAssist ist noch vor 1.0, es kann sich also noch einiges ändern. Probiert es
+aus und sagt uns, was fehlt oder nicht passt.
 :::
 
 <div class="fw-shots not-content">
-  <Image src={uebersicht} widths={[200, 400]} sizes="12rem" alt="Übersicht mit allen Helfern" />
-  <Image src={funkalphabet} widths={[200, 400]} sizes="12rem" alt="Buchstabieralphabet" />
-  <Image src={schaummittel} widths={[200, 400]} sizes="12rem" alt="Schaummittel-Rechner" />
-  <Image src={rth} widths={[200, 400]} sizes="12rem" alt="RTH-Landeplatz bei Tag" />
-  <Image src={dekon} widths={[200, 400]} sizes="12rem" alt="Dekon-Stufe II" />
+  <Image src={hydrantenkarte} widths={[200, 400]} sizes="12rem" alt="Hydrantenkarte mit den nächsten Hydranten" />
+  <Image src={kennzeichnungen} widths={[200, 400]} sizes="12rem" alt="Kennzeichnungen: Warntafel-Nummer erklärt" />
+  <Image src={tuis} widths={[200, 400]} sizes="12rem" alt="TUIS: die drei Stufen" />
+  <Image src={deich} widths={[200, 400]} sizes="12rem" alt="Sandsack: Deichverteidigung" />
+  <Image src={zmz} widths={[200, 400]} sizes="12rem" alt="ZMZ: Taschenkarte Kolonne" />
 </div>
 
 ## Die Helfer
 
-| Helfer | Was er tut |
-|---|---|
-| **Stoppuhr** | Zeit messen, zum Beispiel bei einer Übung. Läuft weiter, während ein anderer Helfer offen ist. |
-| **Buchstabieralphabet** | Wörter für den Funk buchstabieren, wahlweise mit der alten Tafel (Anton, Berta, …), nach DIN 5009:2022 (Aachen, Berlin, …) oder mit dem NATO-Alphabet (Alfa, Bravo, …). |
-| **Schaummittel** | Rechnet in beide Richtungen: wie viel Schaum der Vorrat ergibt und wie viel Wasser und Schaummittel ein Raum braucht. |
-| **RTH-Landeplatz** | Vorgaben und Ablauf, wenn die Feuerwehr einen Landeplatz für den Rettungshubschrauber vorbereitet, getrennt für Tag und Nacht. |
-| **Dekon-Platz** | Dekon-Stufen I bis III: Sofortmaßnahmen, Aufbau und Plan für Stufe II, Technik und Ablauf für Stufe III. |
+In der Übersicht stehen die Helfer nach Bereichen; jeden Bereich klappt ihr mit
+einem Tipp zu und wieder auf.
+
+| Bereich | Helfer | Was er tut |
+|---|---|---|
+| Brand | **Schaummittel** | Schaum aus dem Vorrat und Bedarf für einen Raum berechnen, mit dem Rechenweg |
+| | **Hydrantenkarte** | Hydranten an der Einsatzstelle auf einer Offline-Karte, die nächsten nummeriert mit Entfernung und B-Schläuchen, dazu ein Richtungspfeil zum gewählten Hydranten |
+| THL | **RTH-Landeplatz** | Vorgaben und Ablauf für den Landeplatz des Rettungshubschraubers, bei Tag und bei Nacht |
+| | **Sandsack** | Richtwerte für einen Sandsackdamm, dazu Deichverteidigung: Quellkade, Deichfuß und Material |
+| Gefahrgut / CBRN | **Kennzeichnungen** | Warntafeln, Gefahrzettel, GHS-Piktogramme, Rohrleitungen und Gasflaschen erkennen; die UN-Nummer offline nach ADR nachschlagen |
+| | **Strahlenschutz** | Dosisleistung aus der TKZ als Richtwert; Referenzwerte, 4A-Regel und Gefahrengruppen nach FwDV 500 |
+| | **Dekon-Platz** | Sofortmaßnahmen, Aufbau und Technik für die Dekon-Stufen I bis III |
+| | **TUIS** | Hilfe der Chemie-Werkfeuerwehren: die drei Stufen, die TUIS-Zentralen zum Anrufen und die Angaben für den Anruf |
+| Allgemein | **Stoppuhr** | Zeit messen, auch mit den Zeitansagen und der Höchstzeit der Leistungsprüfung Brand oder THL |
+| | **Buchstabieralphabet** | Wörter für den Funk buchstabieren – alte Tafel, DIN 5009:2022 oder NATO-Alphabet |
+| | **Dokumente** | Die Unterlagen einer oder mehrerer Wehren aus ihrer Nextcloud-Freigabe, einmal geladen und dann ohne Netz lesbar; eine Wehr kommt per QR-Code dazu |
+| | **ZMZ** | Zivil-Militärische Zusammenarbeit: Taschenkarten für Einsätze mit der Bundeswehr, Flugunfall, Feldjäger und Warnsignale |
 
 Weitere Helfer folgen. Welcher fehlt euch? Schreibt es unter
 [Ideen](https://github.com/CodeForFire/FwAssist/discussions/categories/ideen).
@@ -67,16 +83,25 @@ erreichbar.
 
 Kein Konto, keine Anmeldung, keine Cloud, kein Server. Keine Telemetrie, keine
 Werbung. Ins Internet geht die App nur, wenn ihr Kartenpakete für die
-Hydrantenkarte ladet, und dabei sendet sie nichts über euch oder einen Einsatz.
-Den Standort braucht nur der Richtungspfeil; gespeichert oder gesendet wird er
-nie.
+Hydrantenkarte oder die Dokumente eurer Wehr aus deren Nextcloud ladet, und
+dabei sendet sie nichts über euch oder einen Einsatz – der Server sieht, wie
+bei jedem Download, nur die IP-Adresse des Handys. Den Standort brauchen nur
+der Richtungspfeil und *Mein Standort*, die Kamera nur der QR-Scanner der
+Dokumente; gespeichert oder gesendet wird beides nie.
 Die Einzelheiten stehen in der [Datenschutzerklärung](/fwassist/datenschutz/).
 
 ## Installation
 
-Die APK für **Android 7.0 und neuer** liegt beim
+Am einfachsten über
+[Google Play](https://play.google.com/store/apps/details?id=de.codeforfire.fwassist)
+– für **Android 7.0 und neuer**. Updates kommen dann von selbst.
+
+### Ohne Play Store
+
+Die APK liegt beim
 [aktuellen Release](https://github.com/CodeForFire/FwAssist/releases/latest) auf
-GitHub – die Datei `helfer-<version>.apk`.
+GitHub – die Datei `fwassist-<version>.apk`. Es ist derselbe Build wie im Play
+Store.
 
 1. Die APK auf dem Handy herunterladen und öffnen.
 2. Beim ersten Mal fragt Android, ob der Browser oder Dateimanager Apps
@@ -88,6 +113,13 @@ GitHub – die Datei `helfer-<version>.apk`.
 Ein Update installiert ihr genauso: die neue APK öffnen, Android aktualisiert
 die App und behält die Einstellungen.
 
+:::caution[Update von 0.3.0-alpha.2 oder älter]
+Bis dahin war FwAssist ein anderes Paket mit einem anderen Schlüssel. Eine neue
+Version installiert sich deshalb neben der alten App: die alte einmal
+deinstallieren. Ihre Einstellungen und Schaummittel-Eingaben werden nicht
+übernommen; danach installieren sich Updates einfach darüber.
+:::
+
 ### Downloads prüfen
 
 Jedem Release liegt `SHA256SUMS.txt` bei, und die APK trägt einen
@@ -96,7 +128,7 @@ gehören zum Prüfen in denselben Ordner wie `SHA256SUMS.txt`:
 
 ```sh
 sha256sum -c SHA256SUMS.txt
-gh attestation verify helfer-<version>.apk --repo CodeForFire/helfer
+gh attestation verify fwassist-<version>.apk --repo CodeForFire/FwAssist
 ```
 
 ## Mitmachen
