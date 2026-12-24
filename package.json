@@ -11,8 +11,8 @@
   "license": "MIT",
   "description": "Website von CodeForFire — Lagebuch und FwAssist",
   "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.14",
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.2",
     "sharp": "^0.35.6"
   },
   "private": true,
