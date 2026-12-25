@@ -363,10 +363,13 @@ const phases = (Object.keys(PHASEN) as Phase[]).map((phase) => ({
   }
   .rg-marker {
     position: absolute;
-    left: var(--x);
-    top: var(--y);
+    /* Leave room for the marker at its hovered/active scale, even on small stages. */
+    --rg-marker-radius: calc(var(--rg-marker) * 0.59);
+    left: clamp(var(--rg-marker-radius), var(--x), 100% - var(--rg-marker-radius));
+    top: clamp(var(--rg-marker-radius), var(--y), 100% - var(--rg-marker-radius));
     display: grid;
     place-items: center;
+    box-sizing: border-box;
     width: var(--rg-marker);
     height: var(--rg-marker);
     translate: -50% -50%;
