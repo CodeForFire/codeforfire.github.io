@@ -157,6 +157,8 @@ test('Freizeichen has a complete page', () => {
   assert.match(html, /CodeForFire\/freizeichen\/releases/)
   // A download can be checked on every system the app runs on.
   for (const tool of ['sha256sum', 'shasum', 'certutil']) assert.ok(html.includes(tool), tool)
+  // The commands also succeed when only another file from the list was checked.
+  assert.match(html, /hinter dem Namen des Pakets[^<]*OK/)
   // Starlight would lead on to the neighbours in the sidebar, which are links to GitHub.
   assert.doesNotMatch(html, /rel="(prev|next)"/)
   assert.match(html, /freizeichen\/blob\/main\/PRIVACY\.md/)
