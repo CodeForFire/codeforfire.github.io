@@ -9,7 +9,6 @@ node_modules/
 # scripts/sync-docs.mjs. docs/ over there is the single source of truth;
 # nothing here is hand-edited.
 src/content/docs/lagebuch/datenschutz.md
-src/assets/lagebuch-logo.png
 src/assets/screenshots/
 src/assets/fwassist-icon.png
 src/assets/fwassist/

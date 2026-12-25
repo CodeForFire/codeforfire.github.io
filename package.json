@@ -6,7 +6,8 @@
     "dev": "npm run sync && astro dev",
     "build": "npm run sync && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test tests/site.test.mjs"
   },
   "license": "MIT",
   "description": "Website von CodeForFire — Lagebuch und FwAssist",

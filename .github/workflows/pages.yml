@@ -27,7 +27,12 @@ jobs:
         with:
           persist-credentials: false
 
-      # docs/ from the app repo: the Datenschutz page, the logo, the demo GIF
+      # Fonts, colours and logos are copies from CodeForFire/brand, pinned in
+      # brand.json. This fails if somebody edited one here.
+      - name: Check the brand files
+        run: python3 scripts/brand-sync.py --check
+
+      # docs/ from the app repo: the Datenschutz page, the og:image, the demo GIF
       # and the screenshots. Public repo, so the default token is enough.
       - name: Check out CodeForFire/lagebuch (docs only)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,6 +60,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Test the built site
+        run: npm test
 
       # After the build, because the pages import assets the build's sync step
       # copies in from the app repos.

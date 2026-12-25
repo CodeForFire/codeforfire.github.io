@@ -21,7 +21,7 @@ the app repositories and copied in at build time by `scripts/sync-docs.mjs`:
 | On this site | Source |
 |---|---|
 | `lagebuch/datenschutz` | `CodeForFire/lagebuch` `docs/datenschutz-und-sicherheit.md` |
-| Lagebuch logo, favicon, og:image | `CodeForFire/lagebuch` `docs/logo/` |
+| og:image | `CodeForFire/lagebuch` `docs/logo/` |
 | demo animation | `CodeForFire/lagebuch` `docs/demo/einsatz-flow.gif` |
 | screenshots on `lagebuch/rundgang` | `CodeForFire/lagebuch` `docs/screenshots/` |
 | FwAssist icon | `CodeForFire/FwAssist` `docs/play/icon-512.png` |
@@ -40,6 +40,14 @@ Everything the script writes is gitignored — never edit those files here, edit
 them in the app repositories. The script fails the build if a source file has
 moved, rather than quietly dropping a page.
 
+Fonts, colours, the helmet, the favicon and Lagebuch's icon come from
+[CodeForFire/brand](https://github.com/CodeForFire/brand). Unlike the content
+above they are committed here: `brand.json` names the release and the files, and
+CI fails if one was edited in this repository. To update, change `version` and
+`commit` in `brand.json`, run `python3 scripts/brand-sync.py`, and open a pull
+request with pictures from before and after. `src/styles/custom.css` only
+assigns the brand's colours to Starlight's variables.
+
 Because an automatic cross-repo trigger would need a token with write access to
 this repository, the site rebuilds **nightly** (and on demand via *Actions →
 Pages → Run workflow*). A change to the Datenschutz page or a fresh
@@ -57,6 +65,7 @@ npm install
 npm run dev       # syncs, then serves on http://localhost:4321/
 npm run build     # syncs, then builds into dist/
 npm run preview   # serve the built site
+npm test          # checks the built site in dist/
 ```
 
 `npm run sync` on its own refreshes the imported content. It prints the commit
