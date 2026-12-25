@@ -1,6 +1,6 @@
 ---
 title: CodeForFire
-description: Offline-Werkzeuge für die Feuerwehr – Lagebuch für den Einsatzleitwagen, FwAssist für die Hosentasche. Open Source, ohne Cloud, ohne Abo.
+description: Offline-Werkzeuge für die Feuerwehr – Lagebuch für den Einsatzleitwagen, FwAssist für die Hosentasche, Freizeichen zum Wählen per Klick. Open Source, ohne Cloud, ohne Abo.
 template: splash
 hero:
   tagline: Software für die Feuerwehr, von Feuerwehrleuten. Offline. Open Source. Ohne Abo.
@@ -13,6 +13,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components'
 import ProductCard from '../../components/ProductCard.astro'
 import lagebuchIcon from '../../brand/lagebuch-icon-small.svg'
 import fwassistIcon from '../../assets/fwassist-icon.png'
+import freizeichenIcon from '../../brand/freizeichen-icon.svg'
 
 <div class="products">
   <ProductCard
@@ -41,14 +42,27 @@ import fwassistIcon from '../../assets/fwassist-icon.png'
     macht genau eine Sache und öffnet sich mit einem eigenen Symbol direkt vom
     Startbildschirm.
   </ProductCard>
+  <ProductCard
+    name="Freizeichen"
+    claim="Ein Klick auf die Nummer – das Telefon wählt."
+    platforms="Windows, Linux, macOS – mit Bluetooth-Telefon"
+    logo={freizeichenIcon}
+    more="/freizeichen/"
+    download="/freizeichen/#installation"
+  >
+    Wählt anklickbare Telefonnummern aus Lagebuch und anderen Programmen über
+    ein Bluetooth-Telefon wie das Gigaset DL500A. Kein Abtippen, kein Server, und
+    nichts wird ohne Bestätigung gewählt.
+  </ProductCard>
 </div>
 
-## Was beide gemeinsam haben
+## Was alle gemeinsam haben
 
 <CardGrid>
   <Card title="Läuft ohne Netz" icon="laptop">
-    Kein Internet, kein Konto, kein Server. Beide Apps funktionieren auch
-    dort, wo das Handynetz aufhört.
+    Kein Internet, kein Konto, kein Server. Lagebuch und FwAssist
+    funktionieren auch dort, wo das Handynetz aufhört. Freizeichen braucht kein
+    Internet, nur das Telefon braucht seine Leitung.
   </Card>
   <Card title="Eure Daten bleiben bei euch" icon="approve-check">
     Keine Cloud, keine Telemetrie, keine Werbung. Was ihr eingebt, liegt nur
@@ -65,5 +79,6 @@ import fwassistIcon from '../../assets/fwassist-icon.png'
 CodeForFire sind Feuerwehrleute aus Bayern, die selbst mit diesen Werkzeugen
 arbeiten. Rückmeldungen aus der Praxis sind das Wertvollste: was im Einsatz
 fehlt, was nervt, was Papier heute noch besser kann. Schreibt uns im Forum von
-[Lagebuch](https://github.com/CodeForFire/lagebuch/discussions) oder
-[FwAssist](https://github.com/CodeForFire/FwAssist/discussions).
+[Lagebuch](https://github.com/CodeForFire/lagebuch/discussions),
+[FwAssist](https://github.com/CodeForFire/FwAssist/discussions) oder
+[Freizeichen](https://github.com/CodeForFire/freizeichen/discussions).

@@ -18,6 +18,7 @@
     { "from": "dist/logo/favicon.ico", "to": "public/favicon.ico" },
     { "from": "dist/logo/favicon-180.png", "to": "public/apple-touch-icon.png" },
     { "from": "dist/icons/lagebuch/icon.svg", "to": "src/brand/lagebuch-icon.svg" },
-    { "from": "icons/lagebuch/desktop-small.svg", "to": "src/brand/lagebuch-icon-small.svg" }
+    { "from": "icons/lagebuch/desktop-small.svg", "to": "src/brand/lagebuch-icon-small.svg" },
+    { "from": "dist/icons/freizeichen/icon.svg", "to": "src/brand/freizeichen-icon.svg" }
   ]
 }

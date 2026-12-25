@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- The picture for shared links, 1280x640. The README says how to render it. -->
+<html lang="de" data-theme="dark">
+  <meta charset="utf-8" />
+  <title>Linkvorschau</title>
+  <link rel="stylesheet" href="../src/brand/brand.css" />
+  <style>
+    body {
+      box-sizing: border-box;
+      width: 1280px;
+      height: 640px;
+      margin: 0;
+      padding: 0 80px;
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      background: var(--cff-app-bg);
+      color: var(--cff-text-primary);
+      font: 400 31px/1.35 var(--cff-font-body);
+    }
+    .badge { width: 350px; }
+    h1 { margin: 0 0 20px; font: 600 104px/1.2 var(--cff-font-display); }
+    p { margin: 0 0 48px; color: var(--cff-text-muted); white-space: nowrap; }
+    .apps { display: flex; gap: 44px; font: 500 32px/1 var(--cff-font-display); }
+    .apps span { display: flex; align-items: center; gap: 14px; }
+    .apps img { width: 56px; height: 56px; }
+    .tile { border-radius: 22%; }
+  </style>
+  <body>
+    <img class="badge" src="../src/brand/helmet-badge.svg" alt="" />
+    <main>
+      <h1>CodeForFire</h1>
+      <p>Software für die Feuerwehr, von Feuerwehrleuten.<br />Offline. Open Source. Ohne Abo.</p>
+      <div class="apps">
+        <span><img src="../src/brand/lagebuch-icon.svg" alt="" />Lagebuch</span>
+        <span><img class="tile" src="../src/assets/fwassist-icon.png" alt="" />FwAssist</span>
+        <span><img src="../src/brand/freizeichen-icon.svg" alt="" />Freizeichen</span>
+      </div>
+    </main>
+  </body>
+</html>

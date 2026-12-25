@@ -5,18 +5,20 @@ dist/
 # Dependencies
 node_modules/
 
-# Content synced from CodeForFire/lagebuch and CodeForFire/FwAssist by
-# scripts/sync-docs.mjs. docs/ over there is the single source of truth;
-# nothing here is hand-edited.
+# Content synced from CodeForFire/lagebuch, CodeForFire/FwAssist and
+# CodeForFire/freizeichen by scripts/sync-docs.mjs. docs/ over there is the
+# single source of truth; nothing here is hand-edited.
 src/content/docs/lagebuch/datenschutz.md
 src/assets/screenshots/
 src/assets/fwassist-icon.png
 src/assets/fwassist/
+src/assets/freizeichen/
 public/bilder/
 
 # CI checkouts of the app repos
 .lagebuch/
 .FwAssist/
+.freizeichen/
 
 # Environment
 .env
