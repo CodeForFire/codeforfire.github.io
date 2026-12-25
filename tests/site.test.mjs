@@ -1,0 +1,90 @@
+// Reads the built site in dist/, so run `npm run build` first.
+
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const dist = (path) => join(root, 'dist', path)
+
+/** The HTML of a page, by its address. */
+const page = (address) => readFileSync(dist(join(address, 'index.html')), 'utf8')
+
+/** All CSS of the built site, without white space or quotes. */
+function css() {
+  const files = readdirSync(dist('.'), { recursive: true })
+  const sheets = files.filter((f) => f.endsWith('.css') && !f.startsWith('pagefind'))
+  const inline = files
+    .filter((f) => f.endsWith('.html'))
+    .flatMap((f) => [...readFileSync(dist(f), 'utf8').matchAll(/<style[^>]*>(.*?)<\/style>/gs)].map((m) => m[1]))
+  return [...sheets.map((f) => readFileSync(dist(f), 'utf8')), ...inline].join('\n').replace(/[\s'"]/g, '')
+}
+
+test('brand fonts are used', () => {
+  const all = css()
+  assert.match(all, /--sl-font:var\(--cff-font-body\)/)
+  assert.match(all, /@font-face\{[^}]*font-family:Oswald/)
+})
+
+test('the old reds are gone', () => {
+  assert.doesNotMatch(css(), /#c0261d|#b3231a|#f3b3ae/i)
+})
+
+test('code has no ligatures, which would turn ">-" into an arrow', () => {
+  assert.match(css(), /font-variant-ligatures:none/)
+})
+
+test('printing keeps the light colours', () => {
+  // The mapping has to be limited to the screen; in print it would win over Starlight's.
+  const source = readFileSync(join(root, 'src/styles/custom.css'), 'utf8')
+  const screen = source.indexOf('@media screen')
+  assert.ok(screen >= 0 && screen < source.indexOf('--sl-color-'))
+})
+
+test('the header shows the helmet and the name', () => {
+  const title = page('/').match(/<a[^>]*class="site-title[^>]*>.*?<\/a>/s)?.[0] ?? ''
+  assert.match(title, /helmet-on-dark/)
+  assert.match(title, /helmet-on-light/)
+  assert.match(title, /CodeForFire/)
+})
+
+test('the browser tab shows the helmet', () => {
+  for (const icon of ['/favicon.ico', '/apple-touch-icon.png']) {
+    assert.ok(page('/').includes(`href="${icon}"`), icon)
+    assert.ok(existsSync(dist(icon)), icon)
+  }
+})
+
+test('text has enough contrast', () => {
+  const brand = readFileSync(join(root, 'src/brand/brand.css'), 'utf8')
+  const colours = (block) =>
+    Object.fromEntries([...block.matchAll(/--cff-([\w-]+): (#[0-9A-F]{6});/gi)].map((m) => [m[1], m[2]]))
+  const [first, second] = brand.split(":root[data-theme='light']")
+  const dark = colours(first)
+  const light = { ...dark, ...colours(second) }
+
+  const luminance = (hex) => {
+    const [r, g, b] = [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const contrast = (a, b) => {
+    const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y)
+    return (high + 0.05) / (low + 0.05)
+  }
+
+  const pairs = [
+    [dark, 'signal', 'app-bg'], [dark, 'signal', 'surface'], [dark, 'incoming', 'surface-raised'],
+    [dark, 'text-muted', 'surface'], [dark, 'amber', 'amber-wash'],
+    [light, 'signal', 'app-bg'], [light, 'signal', 'surface'], [light, 'incoming', 'app-bg'],
+    [light, 'text-muted', 'surface'], [light, 'amber-deep', 'amber-wash'],
+  ]
+  for (const [theme, text, ground] of pairs) {
+    const ratio = contrast(theme[text], theme[ground])
+    assert.ok(ratio >= 4.5, `${theme === dark ? 'dark' : 'light'}: ${text} on ${ground} is ${ratio.toFixed(2)}`)
+  }
+  for (const theme of [dark, light]) assert.ok(contrast('#FFFFFF', theme['signal-button']) >= 4.5)
+})

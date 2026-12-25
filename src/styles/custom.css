@@ -1,18 +1,141 @@
-/* CodeForFire — Feuerwehr-Rot als Akzent, abgeleitet aus dem Lagebuch-Logo.
-   Starlight erwartet je neun Abstufungen für Accent und Gray. */
+/* CodeForFire: Farben und Schriften kommen aus src/brand/brand.css, einer Kopie
+   aus CodeForFire/brand. Hier werden sie nur Starlights Variablen zugeordnet. */
 :root {
-  --sl-color-accent-low: #3b0a08;
-  --sl-color-accent: #c0261d;
-  --sl-color-accent-high: #f3b3ae;
+  --sl-font: var(--cff-font-body);
+  --sl-font-mono: var(--cff-font-mono);
 
   /* Etwas mehr Zeilenlänge: die Seiten sind Fließtext, keine API-Referenz. */
   --sl-content-width: 50rem;
 }
 
-:root[data-theme='light'] {
-  --sl-color-accent-low: #f7cfcb;
-  --sl-color-accent: #b3231a;
-  --sl-color-accent-high: #4a0f0c;
+/* Nur am Bildschirm: gedruckt wird mit Starlights eigenen hellen Farben, sonst
+   käme aus dem dunklen Design weiße Schrift auf weißem Papier. */
+@media screen {
+  :root {
+    --sl-color-white: var(--cff-text-primary);
+    --sl-color-gray-1: var(--cff-text-primary);
+    --sl-color-gray-2: var(--cff-text-secondary);
+    --sl-color-gray-3: var(--cff-text-muted);
+    --sl-color-gray-4: var(--cff-border-strong);
+    --sl-color-gray-5: var(--cff-hairline);
+    --sl-color-gray-6: var(--cff-surface);
+    --sl-color-black: var(--cff-app-bg);
+    --sl-color-text: var(--cff-text-primary);
+    --sl-color-accent-low: var(--cff-signal-wash);
+    --sl-color-accent: var(--cff-signal-button);
+    --sl-color-accent-high: var(--cff-signal);
+  }
+
+  :root[data-theme='light'] {
+    --sl-color-gray-6: var(--cff-app-bg);
+    --sl-color-gray-7: var(--cff-app-bg-2);
+    --sl-color-black: var(--cff-surface);
+    --sl-color-accent: var(--cff-signal);
+    --sl-color-accent-high: var(--cff-signal-deep);
+  }
+
+  .site-title {
+    color: var(--cff-text-primary);
+  }
+
+  .sl-link-button.primary,
+  .sl-link-button.primary:hover,
+  .sidebar-content [aria-current='page'],
+  .sidebar-content [aria-current='page']:is(:hover, :focus) {
+    background: var(--cff-signal-button);
+    border-color: var(--cff-signal-button);
+    color: #fff;
+  }
+  .sl-link-button.secondary {
+    border-color: var(--cff-border-strong);
+  }
+
+  /* Hinweise ruhig, mit blauer Linie; Warnungen in Bernstein. */
+  .starlight-aside--note {
+    --sl-color-asides-border: var(--cff-incoming);
+    --sl-color-asides-text-accent: var(--cff-incoming);
+    border-color: var(--cff-incoming);
+    background-color: var(--cff-surface-raised);
+  }
+  .starlight-aside--caution {
+    --sl-color-asides-border: var(--cff-amber);
+    --sl-color-asides-text-accent: var(--cff-amber);
+    border-color: var(--cff-amber);
+    background-color: var(--cff-amber-wash);
+  }
+  :root[data-theme='light'] .starlight-aside--note {
+    background-color: var(--cff-app-bg);
+  }
+  :root[data-theme='light'] .starlight-aside--caution {
+    --sl-color-asides-text-accent: var(--cff-amber-deep);
+  }
+
+  /* Starlight färbt die Symbole der Karten reihum bunt. */
+  .card:nth-child(n) {
+    --sl-card-border: var(--cff-border-strong);
+    --sl-card-bg: var(--cff-surface-top);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cff-focus);
+    outline-offset: 2px;
+  }
+}
+
+@media print {
+  :root {
+    --sl-color-accent: var(--cff-signal-deep);
+  }
+  .site-title {
+    color: inherit;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title,
+.sl-link-button {
+  font-family: var(--cff-font-display);
+}
+h1,
+h2,
+h3,
+h4,
+.site-title {
+  font-weight: 600;
+}
+.sl-link-button {
+  border-radius: var(--cff-radius-md);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.card {
+  border-radius: var(--cff-radius-lg);
+}
+
+/* JetBrains Mono macht aus ">-" einen Pfeil. Dateinamen wie
+   lagebuch-<version>-x64.msi müssen lesbar bleiben. */
+code,
+pre,
+kbd,
+.expressive-code * {
+  font-variant-ligatures: none;
+}
+
+/* Flacher Kopfbereich, damit die Apps ohne Scrollen zu sehen sind. */
+.hero > img {
+  width: min(45%, 15rem);
+}
+@media (min-width: 50rem) {
+  .hero {
+    padding-block: 2.5rem;
+  }
+  .hero > img {
+    width: min(100%, 15rem);
+    justify-self: end;
+  }
 }
 
 /* Die Vergleichstabelle hat sechs Spalten mit Fließtext — auf dem Handy
@@ -25,7 +148,7 @@
 
 /* Screenshots und das Demo-GIF sollen nicht wie Icons wirken. */
 .sl-markdown-content img {
-  border-radius: 0.5rem;
+  border-radius: var(--cff-radius-md);
 }
 
 /* Startseite: Lagebuch und FwAssist gleichberechtigt nebeneinander,

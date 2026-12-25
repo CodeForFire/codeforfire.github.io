@@ -61,6 +61,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Test the built site
+        run: npm test
+
       # After the build, because the pages import assets the build's sync step
       # copies in from the app repos.
       - name: Type check

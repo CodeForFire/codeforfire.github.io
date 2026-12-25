@@ -41,13 +41,16 @@ export default defineConfig({
       locales: {
         root: { label: 'Deutsch', lang: 'de' },
       },
-      favicon: '/bilder/favicon.png',
+      // Decorative: the name stands next to it.
+      logo: { dark: './src/brand/helmet-on-dark.svg', light: './src/brand/helmet-on-light.svg', alt: '' },
+      favicon: '/favicon.ico',
       head: [
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'meta', attrs: { property: 'og:image', content: `${site}/bilder/social-preview.png` } },
         { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Lagebuch — Einsatzdokumentation für den ELW' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
       ],
-      customCss: ['./src/styles/custom.css'],
+      customCss: ['./src/brand/brand.css', './src/styles/custom.css'],
       social: [{ icon: 'github', label: 'GitHub', href: ORG }],
       sidebar: [
         {
