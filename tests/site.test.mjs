@@ -143,6 +143,9 @@ test('the landing page shows all three apps', () => {
   assert.deepEqual(names, ['Lagebuch', 'FwAssist', 'Freizeichen'])
   assert.match(page('/'), /Was alle gemeinsam haben/)
   assert.doesNotMatch(page('/'), /\b[Bb]eide\b/)
+  // Freizeichen only dials numbers that a program offers as a link, and the phone needs its line.
+  for (const address of ['/', '/freizeichen/']) assert.doesNotMatch(page(address), /jedem anderen Programm/, address)
+  assert.match(page('/'), /das Telefon braucht seine Leitung/)
 })
 
 test('Freizeichen has a complete page', () => {
@@ -152,6 +155,8 @@ test('Freizeichen has a complete page', () => {
     assert.ok(headings.includes(heading), heading)
   }
   assert.match(html, /CodeForFire\/freizeichen\/releases/)
+  // A download can be checked on every system the app runs on.
+  for (const tool of ['sha256sum', 'shasum', 'certutil']) assert.ok(html.includes(tool), tool)
   // Starlight would lead on to the neighbours in the sidebar, which are links to GitHub.
   assert.doesNotMatch(html, /rel="(prev|next)"/)
   assert.match(html, /freizeichen\/blob\/main\/PRIVACY\.md/)
@@ -182,6 +187,10 @@ test('code prints dark on white, also from the dark theme', () => {
   const print = styles.slice(styles.indexOf('@media print'), styles.indexOf('\n}', styles.indexOf('@media print')))
   assert.match(print, /\.ec-line span\[style\^='--'\] \{\s*color: var\(--1, inherit\)/)
   assert.match(print, /\.frame pre \{\s*background: none/)
+  assert.match(print, /\.frame pre > code \{\s*color: var\(--sl-color-text\)/)
+  // These rules only win because Starlight keeps its own for code in a layer.
+  const [sheet] = readdirSync(dist('_astro')).filter((f) => /^ec\..*\.css$/.test(f))
+  assert.match(readFileSync(dist(join('_astro', sheet)), 'utf8'), /^\s*@layer starlight/)
   // The light theme's colour is the second one Starlight writes on each word.
   assert.match(page('/lagebuch/download/'), /style="--0:#[0-9A-F]{6};--1:#[0-9A-F]{6}"/)
 })

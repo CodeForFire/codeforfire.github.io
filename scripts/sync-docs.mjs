@@ -1,7 +1,7 @@
 // Copies the user-facing content that lives in the app repositories
 // (CodeForFire/lagebuch, CodeForFire/FwAssist and CodeForFire/freizeichen) into
-// this site. docs/ over there is the single source of truth: nothing this script writes is
-// hand-edited here, and every target is gitignored.
+// this site. docs/ over there is the single source of truth: nothing this script
+// writes is hand-edited here, and every target is gitignored.
 //
 // Run it before `astro build` / `astro dev` (npm run sync).
 

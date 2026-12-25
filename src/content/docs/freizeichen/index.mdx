@@ -1,6 +1,6 @@
 ---
 title: Freizeichen
-description: Telefonnummern per Klick wählen – aus Lagebuch und jedem anderen Programm, über ein Bluetooth-Telefon wie das Gigaset DL500A. Open Source, ohne Server.
+description: Anklickbare Telefonnummern wählen – aus Lagebuch und anderen Programmen, über ein Bluetooth-Telefon wie das Gigaset DL500A. Open Source, ohne Server.
 template: splash
 prev: false
 next: false
@@ -61,14 +61,17 @@ Alle Pakete liegen beim
 | System | Paket | Erster Start |
 |---|---|---|
 | **Windows** (x64) | `freizeichen-<version>-windows-x64.msi` ausführen | SmartScreen → „Weitere Informationen“ → „Trotzdem ausführen“ |
-| **macOS** | `.dmg` öffnen (`arm64` für Apple-Chips, `x64` für Intel), Freizeichen in „Programme“ ziehen | Rechtsklick auf Freizeichen.app → „Öffnen“ |
+| **macOS** | `.dmg` öffnen (`arm64` für Apple-Chips, `x64` für Intel), Freizeichen in „Programme“ ziehen | Rechtsklick auf Freizeichen.app → „Öffnen“; ab macOS 15 Systemeinstellungen → „Datenschutz & Sicherheit“ → „Dennoch öffnen“ |
 | **Linux** (x64) | Debian/Ubuntu: `sudo apt install ./freizeichen_<version>_amd64.deb`; sonst `freizeichen-<version>-linux-x64.tar.gz` entpacken | Port mit `rfcomm bind` anlegen, Benutzer in die Gruppe `dialout` aufnehmen |
 
 Die Pakete sind noch nicht signiert, deshalb die Warnung beim ersten Start. Ob
-ein Download unverändert ist, zeigt `SHA256SUMS.txt` im Release:
+ein Download unverändert ist, zeigt der Vergleich mit `SHA256SUMS.txt` aus dem
+Release:
 
 ```sh
-sha256sum -c SHA256SUMS.txt --ignore-missing
+sha256sum -c SHA256SUMS.txt --ignore-missing      # Linux, im Download-Ordner
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing  # macOS
+certutil -hashfile <Datei> SHA256                 # Windows, mit SHA256SUMS.txt vergleichen
 ```
 
 ## Einrichten
