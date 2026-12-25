@@ -1,0 +1,23 @@
+{
+  "version": "v1.0.0",
+  "commit": "3d30af0037b777a204b0c497f7f79dd346f27085",
+  "files": [
+    { "from": "scripts/sync.py", "to": "scripts/brand-sync.py" },
+    { "from": "dist/web/brand.css", "to": "src/brand/brand.css" },
+    { "from": "dist/web/fonts/Barlow-Medium.woff2", "to": "src/brand/fonts/Barlow-Medium.woff2" },
+    { "from": "dist/web/fonts/Barlow-Regular.woff2", "to": "src/brand/fonts/Barlow-Regular.woff2" },
+    { "from": "dist/web/fonts/Barlow-SemiBold.woff2", "to": "src/brand/fonts/Barlow-SemiBold.woff2" },
+    { "from": "dist/web/fonts/JetBrainsMono-Medium.woff2", "to": "src/brand/fonts/JetBrainsMono-Medium.woff2" },
+    { "from": "dist/web/fonts/JetBrainsMono-Regular.woff2", "to": "src/brand/fonts/JetBrainsMono-Regular.woff2" },
+    { "from": "dist/web/fonts/OFL.txt", "to": "src/brand/fonts/OFL.txt" },
+    { "from": "dist/web/fonts/Oswald-Medium.woff2", "to": "src/brand/fonts/Oswald-Medium.woff2" },
+    { "from": "dist/web/fonts/Oswald-SemiBold.woff2", "to": "src/brand/fonts/Oswald-SemiBold.woff2" },
+    { "from": "dist/logo/helmet-on-dark.svg", "to": "src/brand/helmet-on-dark.svg" },
+    { "from": "dist/logo/helmet-on-light.svg", "to": "src/brand/helmet-on-light.svg" },
+    { "from": "dist/logo/helmet-badge.svg", "to": "src/brand/helmet-badge.svg" },
+    { "from": "dist/logo/favicon.ico", "to": "public/favicon.ico" },
+    { "from": "dist/logo/favicon-180.png", "to": "public/apple-touch-icon.png" },
+    { "from": "dist/icons/lagebuch/icon.svg", "to": "src/brand/lagebuch-icon.svg" },
+    { "from": "icons/lagebuch/desktop-small.svg", "to": "src/brand/lagebuch-icon-small.svg" }
+  ]
+}

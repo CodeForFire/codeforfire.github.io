@@ -27,6 +27,11 @@ jobs:
         with:
           persist-credentials: false
 
+      # Fonts, colours and logos are copies from CodeForFire/brand, pinned in
+      # brand.json. This fails if somebody edited one here.
+      - name: Check the brand files
+        run: python3 scripts/brand-sync.py --check
+
       # docs/ from the app repo: the Datenschutz page, the logo, the demo GIF
       # and the screenshots. Public repo, so the default token is enough.
       - name: Check out CodeForFire/lagebuch (docs only)
