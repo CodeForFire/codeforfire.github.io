@@ -21,6 +21,7 @@
     --sl-color-gray-6: var(--cff-surface);
     --sl-color-black: var(--cff-app-bg);
     --sl-color-text: var(--cff-text-primary);
+    --sl-color-bg-inline-code: var(--cff-surface);
     --sl-color-accent-low: var(--cff-signal-wash);
     --sl-color-accent: var(--cff-signal-button);
     --sl-color-accent-high: var(--cff-signal);
@@ -30,6 +31,7 @@
     --sl-color-gray-6: var(--cff-app-bg);
     --sl-color-gray-7: var(--cff-app-bg-2);
     --sl-color-black: var(--cff-surface);
+    --sl-color-bg-inline-code: var(--cff-app-bg);
     --sl-color-accent: var(--cff-signal);
     --sl-color-accent-high: var(--cff-signal-deep);
   }

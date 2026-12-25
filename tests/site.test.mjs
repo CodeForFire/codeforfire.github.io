@@ -105,3 +105,11 @@ test('the old addresses redirect', () => {
     assert.ok(page(`/${name}/`).includes(`/lagebuch/${name}/`), name)
   }
 })
+
+test('red text is the red made for text', () => {
+  // --rg-red is meant for areas and lines: as text it is too faint on dark ground.
+  const tour = readFileSync(join(root, 'src/components/Rundgang.astro'), 'utf8')
+  assert.doesNotMatch(tour, /^\s*color: var\(--rg-red\)/m)
+  // A link that holds code is red on the ground of the code.
+  assert.match(css(), /--sl-color-bg-inline-code:var\(--cff-surface\)/)
+})
