@@ -127,9 +127,13 @@ test('red text is the red made for text', () => {
 
 test('keyboard focus looks the same everywhere', () => {
   const tour = readFileSync(join(root, 'src/components/Rundgang.astro'), 'utf8')
-  const rings = [...tour.matchAll(/:focus-visible\s*\{([^}]*)\}/g)].map((m) => m[1])
-  assert.ok(rings.length > 0)
-  for (const ring of rings.filter((r) => r.includes('outline:'))) assert.match(ring, /var\(--cff-focus\)/)
+  const rules = [...tour.matchAll(/([^{};]*:focus-visible[^{]*)\{([^}]*)\}/g)]
+  for (const part of ['.rg-marker', '.rg-btn', '.rg-notes a', '.rg-phase a']) {
+    const own = rules.filter(([, selectors]) => selectors.includes(`${part}:focus-visible`))
+    assert.ok(own.some(([, , body]) => body.includes('outline: 3px solid var(--cff-focus)')), part)
+  }
+  for (const [, , body] of rules) assert.doesNotMatch(body, /outline(-style|-width)?:\s*(none|0)/)
+  assert.match(css(), /:focus-visible\{outline:2pxsolidvar\(--cff-focus\)/)
   // Starlight moves the ring inside where an element touches the edge; do not override that.
   assert.doesNotMatch(readFileSync(join(root, 'src/styles/custom.css'), 'utf8'), /outline-offset/)
 })
