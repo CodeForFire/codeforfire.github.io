@@ -137,3 +137,51 @@ test('keyboard focus looks the same everywhere', () => {
   // Starlight moves the ring inside where an element touches the edge; do not override that.
   assert.doesNotMatch(readFileSync(join(root, 'src/styles/custom.css'), 'utf8'), /outline-offset/)
 })
+
+test('the landing page shows all three apps', () => {
+  const names = [...page('/').matchAll(/<article class="product[^>]*>.*?<h2[^>]*>([^<]*)<\/h2>/gs)].map((m) => m[1])
+  assert.deepEqual(names, ['Lagebuch', 'FwAssist', 'Freizeichen'])
+  assert.match(page('/'), /Was alle gemeinsam haben/)
+  assert.doesNotMatch(page('/'), /\b[Bb]eide\b/)
+})
+
+test('Freizeichen has a complete page', () => {
+  const html = page('/freizeichen/')
+  const headings = [...html.matchAll(/<h2 id="[^"]*">([^<]*)</g)].map((m) => m[1])
+  for (const heading of ['So funktioniert es', 'Voraussetzungen', 'Installation', 'Einrichten', 'Sicherheit', 'Fehlerbehebung', 'Datenschutz', 'Mitmachen']) {
+    assert.ok(headings.includes(heading), heading)
+  }
+  assert.match(html, /CodeForFire\/freizeichen\/releases/)
+  // Starlight would lead on to the neighbours in the sidebar, which are links to GitHub.
+  assert.doesNotMatch(html, /rel="(prev|next)"/)
+  assert.match(html, /freizeichen\/blob\/main\/PRIVACY\.md/)
+  const text = html.slice(html.indexOf('class="sl-markdown-content"'))
+  const images = text.match(/<img[^>]*>/g) ?? []
+  assert.ok(images.length >= 3)
+  for (const image of images) assert.match(image, /alt="[^"]+"/)
+})
+
+test('the sidebar lists Freizeichen', () => {
+  assert.match(page('/lagebuch/download/'), /href="\/freizeichen\/"/)
+})
+
+test('the link preview shows all three apps', () => {
+  for (const address of ['/', '/lagebuch/']) {
+    const html = page(address)
+    assert.match(html, /property="og:image" content="https:\/\/codeforfire\.github\.io\/preview\.png"/)
+    assert.match(html, /property="og:image:alt" content="CodeForFire – Lagebuch, FwAssist und Freizeichen"/)
+  }
+  const png = readFileSync(dist('preview.png'))
+  assert.equal(png.toString('latin1', 1, 4), 'PNG')
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1280, 640])
+  assert.ok(png.length < 1_000_000)
+})
+
+test('code prints dark on white, also from the dark theme', () => {
+  const styles = readFileSync(join(root, 'src/styles/custom.css'), 'utf8')
+  const print = styles.slice(styles.indexOf('@media print'), styles.indexOf('\n}', styles.indexOf('@media print')))
+  assert.match(print, /\.ec-line span\[style\^='--'\] \{\s*color: var\(--1, inherit\)/)
+  assert.match(print, /\.frame pre \{\s*background: none/)
+  // The light theme's colour is the second one Starlight writes on each word.
+  assert.match(page('/lagebuch/download/'), /style="--0:#[0-9A-F]{6};--1:#[0-9A-F]{6}"/)
+})

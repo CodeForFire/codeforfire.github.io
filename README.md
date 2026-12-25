@@ -1,10 +1,12 @@
 # codeforfire.github.io
 
-The CodeForFire website, home of both apps:
+The CodeForFire website, home of three apps:
 [Lagebuch](https://github.com/CodeForFire/lagebuch) (offline incident
-documentation for the command vehicle, at `/lagebuch/`) and
+documentation for the command vehicle, at `/lagebuch/`),
 [FwAssist](https://github.com/CodeForFire/FwAssist) (small offline helpers for
-the phone, at `/fwassist/`). The landing page at `/` presents both equally.
+the phone, at `/fwassist/`) and
+[Freizeichen](https://github.com/CodeForFire/freizeichen) (dials `tel:` links on a
+Bluetooth phone, at `/freizeichen/`). The landing page at `/` presents them equally.
 Built with
 [Astro Starlight](https://starlight.astro.build/), deployed to GitHub Pages at
 **<https://codeforfire.github.io/>**.
@@ -21,11 +23,13 @@ the app repositories and copied in at build time by `scripts/sync-docs.mjs`:
 | On this site | Source |
 |---|---|
 | `lagebuch/datenschutz` | `CodeForFire/lagebuch` `docs/datenschutz-und-sicherheit.md` |
-| og:image | `CodeForFire/lagebuch` `docs/logo/` |
 | demo animation | `CodeForFire/lagebuch` `docs/demo/einsatz-flow.gif` |
 | screenshots on `lagebuch/rundgang` | `CodeForFire/lagebuch` `docs/screenshots/` |
 | FwAssist icon | `CodeForFire/FwAssist` `docs/play/icon-512.png` |
 | screenshots on `fwassist` | `CodeForFire/FwAssist` `docs/screenshots/` |
+| screenshots on `freizeichen` | `CodeForFire/freizeichen` `docs/screenshots/` |
+
+The text of `/freizeichen/` is written here, from that app's README.
 
 Lagebuch used to live at the root; `astro.config.mjs` redirects the old
 addresses (`/download/`, `/rundgang/`, …) to `/lagebuch/…`.
@@ -40,7 +44,7 @@ Everything the script writes is gitignored — never edit those files here, edit
 them in the app repositories. The script fails the build if a source file has
 moved, rather than quietly dropping a page.
 
-Fonts, colours, the helmet, the favicon and Lagebuch's icon come from
+Fonts, colours, the helmet, the favicon and the icons of Lagebuch and Freizeichen come from
 [CodeForFire/brand](https://github.com/CodeForFire/brand). Unlike the content
 above they are committed here: `brand.json` names the release and the files, and
 CI fails if one was edited in this repository. To update, change `version` and
@@ -51,14 +55,14 @@ assigns the brand's colours to Starlight's variables.
 Because an automatic cross-repo trigger would need a token with write access to
 this repository, the site rebuilds **nightly** (and on demand via *Actions →
 Pages → Run workflow*). A change to the Datenschutz page or a fresh
-`make screenshots` in either app therefore appears here within a day.
+`make screenshots` in any of the apps therefore appears here within a day.
 
 ## Developing
 
 Needs Node 22.19 or newer (see `.nvmrc`) and checkouts of
-`CodeForFire/lagebuch` and `CodeForFire/FwAssist`. The sync script looks for
-each in `$LAGEBUCH_PATH` / `$FWASSIST_PATH`, then `.lagebuch/` / `.FwAssist/`,
-`../<name>` and `../../<name>`.
+`CodeForFire/lagebuch`, `CodeForFire/FwAssist` and `CodeForFire/freizeichen`. The
+sync script looks for each in `$LAGEBUCH_PATH` / `$FWASSIST_PATH` /
+`$FREIZEICHEN_PATH`, then `.<name>/`, `../<name>` and `../../<name>`.
 
 ```bash
 npm install
@@ -70,6 +74,17 @@ npm test          # checks the built site in dist/
 
 `npm run sync` on its own refreshes the imported content. It prints the commit
 it read from, so a stale checkout is visible rather than silently shipped.
+
+### Link preview
+
+`public/preview.png` is the picture shown when somebody shares a link. It is a
+screenshot of `social/preview.html`. After a change there, run `npm run sync` and
+render it again with Chromium or Chrome:
+
+```bash
+chromium --headless --allow-file-access-from-files --hide-scrollbars \
+  --window-size=1280,640 --screenshot=public/preview.png social/preview.html
+```
 
 ## Contributing
 

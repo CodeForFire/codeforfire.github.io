@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
-  # The site's content partly lives in CodeForFire/lagebuch and
-  # CodeForFire/FwAssist. An automatic
+  # The site's content partly lives in CodeForFire/lagebuch,
+  # CodeForFire/FwAssist and CodeForFire/freizeichen. An automatic
   # cross-repo trigger would need a token with write access to this repo, so
   # instead the site rebuilds nightly and on demand.
   schedule:
@@ -32,7 +32,7 @@ jobs:
       - name: Check the brand files
         run: python3 scripts/brand-sync.py --check
 
-      # docs/ from the app repo: the Datenschutz page, the og:image, the demo GIF
+      # docs/ from the app repo: the Datenschutz page, the demo GIF
       # and the screenshots. Public repo, so the default token is enough.
       - name: Check out CodeForFire/lagebuch (docs only)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,6 +48,15 @@ jobs:
         with:
           repository: CodeForFire/FwAssist
           path: .FwAssist
+          sparse-checkout: docs
+          persist-credentials: false
+
+      # docs/ from the Freizeichen repo: the screenshots.
+      - name: Check out CodeForFire/freizeichen (docs only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: CodeForFire/freizeichen
+          path: .freizeichen
           sparse-checkout: docs
           persist-credentials: false
 

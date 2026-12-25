@@ -90,6 +90,16 @@
   .site-title {
     color: inherit;
   }
+  /* Code behält sonst die hellen Farben des dunklen Designs. */
+  .expressive-code .frame pre {
+    background: none;
+  }
+  .expressive-code .frame pre > code {
+    color: var(--sl-color-text);
+  }
+  .expressive-code .ec-line span[style^='--'] {
+    color: var(--1, inherit);
+  }
 }
 
 h1,
@@ -152,21 +162,21 @@ kbd,
   border-radius: var(--cff-radius-md);
 }
 
-/* Startseite: Lagebuch und FwAssist gleichberechtigt nebeneinander,
-   auf dem Handy untereinander. */
+/* Startseite: alle Apps gleichberechtigt nebeneinander, auf schmalen
+   Bildschirmen untereinander. */
 .products {
   display: grid;
   gap: 1.5rem;
   grid-template-columns: 1fr;
 }
 /* Starlight gives every block after the first a top margin, which would
-   push the second card down. */
+   push the other cards down. */
 .sl-markdown-content .products > * {
   margin: 0;
 }
-@media (min-width: 50rem) {
+@media (min-width: 60rem) {
   .products {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

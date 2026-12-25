@@ -1,6 +1,6 @@
 // Copies the user-facing content that lives in the app repositories
-// (CodeForFire/lagebuch and CodeForFire/FwAssist) into this site. docs/ over
-// there is the single source of truth: nothing this script writes is
+// (CodeForFire/lagebuch, CodeForFire/FwAssist and CodeForFire/freizeichen) into
+// this site. docs/ over there is the single source of truth: nothing this script writes is
 // hand-edited here, and every target is gitignored.
 //
 // Run it before `astro build` / `astro dev` (npm run sync).
@@ -130,12 +130,6 @@ async function syncLagebuchImages(lagebuch) {
     )),
   )
 
-  // The social-preview image is the og:image for every page.
-  const socialSource = join(lagebuch, 'docs', 'logo', 'lagebuch-social-preview.png')
-  await required(socialSource, 'the og:image link preview')
-  await cp(socialSource, join(bilder, 'social-preview.png'))
-  written.push(join(bilder, 'social-preview.png'))
-
   return written
 }
 
@@ -163,13 +157,24 @@ async function syncFwAssist(fwassist) {
   return [iconTarget, ...shots]
 }
 
+/** The Freizeichen page: the screenshots. Its icon comes from CodeForFire/brand. */
+async function syncFreizeichen(freizeichen) {
+  return copyScreenshots(
+    join(freizeichen, 'docs', 'screenshots'),
+    join(siteRoot, 'src', 'assets', 'freizeichen', 'screenshots'),
+  )
+}
+
 const lagebuch = findRepo('lagebuch', 'LAGEBUCH_PATH')
 console.log(`sync-docs: reading Lagebuch from ${lagebuch} @ ${describe(lagebuch)}`)
 const fwassist = findRepo('FwAssist', 'FWASSIST_PATH')
 console.log(`sync-docs: reading FwAssist from ${fwassist} @ ${describe(fwassist)}`)
+const freizeichen = findRepo('freizeichen', 'FREIZEICHEN_PATH')
+console.log(`sync-docs: reading Freizeichen from ${freizeichen} @ ${describe(freizeichen)}`)
 const written = [
   await syncDatenschutz(lagebuch),
   ...(await syncLagebuchImages(lagebuch)),
   ...(await syncFwAssist(fwassist)),
+  ...(await syncFreizeichen(freizeichen)),
 ]
 console.log(`sync-docs: wrote ${written.length} files`)

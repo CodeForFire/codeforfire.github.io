@@ -9,6 +9,7 @@ const site = 'https://codeforfire.github.io'
 const ORG = 'https://github.com/CodeForFire'
 const LAGEBUCH = `${ORG}/lagebuch`
 const FWASSIST = `${ORG}/FwAssist`
+const FREIZEICHEN = `${ORG}/freizeichen`
 
 /**
  * Developer-facing and English: linked, never copied.
@@ -35,7 +36,7 @@ export default defineConfig({
     starlight({
       title: 'CodeForFire',
       description:
-        'Offline-Werkzeuge für die Feuerwehr — Lagebuch für den ELW, FwAssist für die Hosentasche. Open Source, ohne Cloud, ohne Abo.',
+        'Offline-Werkzeuge für die Feuerwehr — Lagebuch für den ELW, FwAssist für die Hosentasche, Freizeichen zum Wählen per Klick. Open Source, ohne Cloud, ohne Abo.',
       // Monolingual German: Starlight ships German UI strings, so search,
       // navigation and "Auf dieser Seite" need no further configuration.
       locales: {
@@ -46,8 +47,8 @@ export default defineConfig({
       favicon: '/favicon.ico',
       head: [
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
-        { tag: 'meta', attrs: { property: 'og:image', content: `${site}/bilder/social-preview.png` } },
-        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Lagebuch — Einsatzdokumentation für den ELW' } },
+        { tag: 'meta', attrs: { property: 'og:image', content: `${site}/preview.png` } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'CodeForFire – Lagebuch, FwAssist und Freizeichen' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
       ],
       customCss: ['./src/brand/brand.css', './src/styles/custom.css'],
@@ -83,6 +84,18 @@ export default defineConfig({
               ['Changelog', `${FWASSIST}/blob/main/CHANGELOG.md`],
               ['Ideen', `${FWASSIST}/discussions/categories/ideen`],
               ['Fragen & Antworten', `${FWASSIST}/discussions`],
+            ]),
+          ],
+        },
+        {
+          label: 'Freizeichen',
+          items: [
+            { label: 'Start', slug: 'freizeichen' },
+            github([
+              ['Quellcode', FREIZEICHEN],
+              ['Releases', `${FREIZEICHEN}/releases`],
+              ['Getestete Geräte', `${FREIZEICHEN}/blob/main/docs/geraete.md`],
+              ['Fragen & Antworten', `${FREIZEICHEN}/discussions`],
             ]),
           ],
         },

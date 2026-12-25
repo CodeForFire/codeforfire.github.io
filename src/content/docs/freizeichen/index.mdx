@@ -1,0 +1,132 @@
+---
+title: Freizeichen
+description: Telefonnummern per Klick wählen – aus Lagebuch und jedem anderen Programm, über ein Bluetooth-Telefon wie das Gigaset DL500A. Open Source, ohne Server.
+template: splash
+prev: false
+next: false
+hero:
+  tagline: Ein Klick auf die Nummer – das Telefon wählt.
+  image:
+    alt: Freizeichen
+    file: ../../../brand/freizeichen-icon.svg
+  actions:
+    - text: Herunterladen
+      link: '#installation'
+      icon: right-arrow
+    - text: Einrichten
+      link: '#einrichten'
+      variant: minimal
+---
+
+import { Image } from 'astro:assets'
+import dial from '../../../assets/freizeichen/screenshots/dial.png'
+import settings from '../../../assets/freizeichen/screenshots/settings.png'
+import timeout from '../../../assets/freizeichen/screenshots/dial-timeout.png'
+
+Im ELW steht das Telefon neben dem Laptop, und die Nummer steht auf dem
+Bildschirm: in [Lagebuch](/lagebuch/), im Alarmfax, auf einer Webseite.
+Abtippen kostet Zeit und geht im Einsatz auch mal schief. Freizeichen macht aus
+jeder Nummer, die ein Programm als `tel:`-Link öffnet, einen Klick.
+
+<Image src={dial} width={420} alt="Freizeichen fragt: 0891234567 über das Telefon wählen? – Abbrechen oder Wählen" />
+
+## So funktioniert es
+
+Ein Klick auf die Nummer öffnet ein kleines Fenster. Nach **Wählen** baut das
+Telefon den Anruf auf; gesprochen wird am Telefon. Freizeichen schickt ihm die
+Nummer über Bluetooth, mit denselben AT-Befehlen wie früher ein Modem. Es
+braucht kein Gigaset QuickSync, kein TAPI, keine CSTA-Lizenz und keinen Server.
+
+## Voraussetzungen
+
+- Ein **Telefon mit Bluetooth**, das über die serielle Schnittstelle (SPP)
+  AT-Befehle annimmt.
+- Ein PC mit Bluetooth, auf dem das Telefon **gekoppelt** ist.
+- Das Telefon ist **nicht als Audiogerät** mit dem PC verbunden. Solange diese
+  Verbindung besteht, antwortet das DL500A nicht.
+
+:::note[Bisher mit einem Telefon getestet]
+Echte Anrufe hat Freizeichen bisher mit dem Gigaset DL500A unter Windows
+aufgebaut. Unter Linux und macOS hat es noch niemand mit einem echten Telefon
+ausprobiert. Andere Telefone, die AT-Befehle über Bluetooth annehmen, sollten
+ebenso gehen – siehe
+[Getestete Geräte](https://github.com/CodeForFire/freizeichen/blob/main/docs/geraete.md).
+:::
+
+## Installation
+
+Alle Pakete liegen beim
+[aktuellen Release](https://github.com/CodeForFire/freizeichen/releases/latest).
+
+| System | Paket | Erster Start |
+|---|---|---|
+| **Windows** (x64) | `freizeichen-<version>-windows-x64.msi` ausführen | SmartScreen → „Weitere Informationen“ → „Trotzdem ausführen“ |
+| **macOS** | `.dmg` öffnen (`arm64` für Apple-Chips, `x64` für Intel), Freizeichen in „Programme“ ziehen | Rechtsklick auf Freizeichen.app → „Öffnen“ |
+| **Linux** (x64) | Debian/Ubuntu: `sudo apt install ./freizeichen_<version>_amd64.deb`; sonst `freizeichen-<version>-linux-x64.tar.gz` entpacken | Port mit `rfcomm bind` anlegen, Benutzer in die Gruppe `dialout` aufnehmen |
+
+Die Pakete sind noch nicht signiert, deshalb die Warnung beim ersten Start. Ob
+ein Download unverändert ist, zeigt `SHA256SUMS.txt` im Release:
+
+```sh
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
+
+## Einrichten
+
+Freizeichen ohne Nummer starten – es öffnet die Einstellungen.
+
+1. Das Telefon in den Bluetooth-Einstellungen des PCs **koppeln**, nicht als
+   Audiogerät verbinden.
+2. Unter **Bluetooth-Port** den Port des Telefons wählen: unter Windows ein
+   ausgehender COM-Port, unter macOS `/dev/cu.…`, unter Linux `/dev/rfcomm0`.
+3. **Ländervorwahl** und, falls die Leitung eine braucht, **Amtsholung**
+   eintragen, dann **Speichern**.
+4. **Verbindung testen**. Ein **Testanruf** auf das eigene Handy zeigt, dass
+   auch das Wählen klappt.
+5. **Als Standard festlegen**, damit Nummern künftig bei Freizeichen landen.
+
+<Image src={settings} width={420} alt="Freizeichen-Einstellungen: Bluetooth-Port COM7, Ländervorwahl 49, Telefon antwortet. Alles bereit." />
+
+Wie das Koppeln unter Windows, macOS und Linux geht, steht ausführlich in
+[Bluetooth einrichten](https://github.com/CodeForFire/freizeichen/blob/main/docs/bluetooth-einrichten.md).
+
+## Sicherheit
+
+Eine Nummer zum Anklicken kann von jeder Webseite und aus jedem Dokument kommen.
+Freizeichen behandelt sie deshalb als fremde Eingabe:
+
+- **Nichts wird ohne Bestätigung gewählt.** In der ersten Sekunde nach dem Öffnen
+  löst nicht einmal *Enter* den Anruf aus, falls der Tastendruck einem anderen
+  Programm galt.
+- **Zum Telefon gelangen nur Ziffern** und ein führendes `+`, höchstens 32. Ein
+  Link kann so keine eigenen Befehle anhängen und keine Rufumleitung einrichten.
+
+## Fehlerbehebung
+
+**„Telefon antwortet nicht.“** Fast immer ist das Telefon noch als Audiogerät mit
+dem PC verbunden. Diese Verbindung in den Bluetooth-Einstellungen trennen;
+gekoppelt bleibt das Telefon.
+
+<Image src={timeout} width={420} alt="Telefon antwortet nicht. Bluetooth am Telefon eingeschaltet? Ist es mit diesem PC als Audiogerät verbunden, diese Verbindung trennen." />
+
+**„Port … nicht gefunden.“** Das Telefon ist nicht mehr gekoppelt, oder unter
+Linux fehlt `rfcomm bind`. Koppeln, dann in den Einstellungen **Aktualisieren**.
+
+**„Port … ist belegt.“** Ein anderes Programm hält die Schnittstelle offen, oder
+ein Anruf läuft noch.
+
+## Datenschutz
+
+Freizeichen speichert keine gewählten Nummern und sendet nichts ins Internet.
+Auf dem PC liegen nur die Einstellungen: Port, Ländervorwahl und Amtsholung. Das
+Telefon und der Telefonanbieter können den Anruf wie jeden anderen aufzeichnen.
+Alles Weitere steht in der
+[Datenschutzerklärung](https://github.com/CodeForFire/freizeichen/blob/main/PRIVACY.md).
+
+## Mitmachen
+
+Am meisten hilft, wer Freizeichen mit einem anderen Telefon ausprobiert: Bitte
+[das Gerät melden](https://github.com/CodeForFire/freizeichen/issues/new?template=device_report.yml),
+ob es geklappt hat oder nicht. Fragen und Ideen gehören ins
+[Forum](https://github.com/CodeForFire/freizeichen/discussions), Fehler in ein
+[Issue](https://github.com/CodeForFire/freizeichen/issues/new/choose).
