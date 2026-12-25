@@ -1,6 +1,6 @@
 ---
 title: 'Datenschutzerklärung'
-description: 'Welche Daten FwAssist verarbeitet und speichert: kein Konto, kein Server, keine Telemetrie; Internet nur für Kartenpakete und die Dokumente der eigenen Wehr, Standort und Kamerabild werden weder gespeichert noch gesendet — die Seite für den Play Store und für Datenschutzbeauftragte.'
+description: 'Welche Daten FwAssist verarbeitet und speichert: kein Konto, kein Server, keine Telemetrie; Internet nur für Kartenpakete und die Dokumente der eigenen Wehr, Standort und Kamerabild werden nie gesendet, der Standort nur auf deinen Wunsch als Fahrzeugposition auf dem Handy gespeichert — die Seite für den Play Store und für Datenschutzbeauftragte.'
 ---
 Diese Seite beschreibt, welche Daten die Android-App FwAssist verarbeitet. Sie
 gilt für die App aus dem Google Play Store und für die APK von GitHub
@@ -21,8 +21,11 @@ ausdrücklich **keine Rechtsberatung**.
   App – auf dem Handy, bis du es löschst.
 - **Vier Berechtigungen:** Internet, Standort, Vibration und Kamera. Wofür,
   steht [unten](#berechtigungen). Ins Internet geht die App nur, wenn du
-  Kartenpakete für die Hydrantenkarte oder die Dokumente deiner Wehr lädst; den
-  Standort und das Kamerabild speichert und sendet sie nie.
+  Kartenpakete für die Hydrantenkarte oder die Dokumente deiner Wehr lädst.
+  Standort und Kamerabild sendet sie nie. Das Kamerabild speichert sie auch
+  nicht, den Standort nur in einem Fall (ab Version 0.7.0): wenn du ihn in der
+  Hydrantenkarte mit *STANDORT ÜBERNEHMEN* als Fahrzeugposition setzt. Diese
+  bleibt auf dem Handy, bis du sie löschst.
 - **Keine Telemetrie, keine Absturzberichte, keine Werbung**, keine Analyse- oder
   Werbebibliotheken.
 
@@ -37,7 +40,7 @@ App ein paar Einstellungen im privaten Speicher der App auf dem Handy:
 | Schaummittel | die eingegebenen Zahlen und ob der Raum-Rechner offen ist |
 | RTH-Landeplatz | ob Tag oder Nacht gewählt ist |
 | Dekon-Platz | welche Dekon-Stufe gewählt ist |
-| Hydrantenkarte | die Einsatzstelle, die du auf der Karte gesetzt hast, als Koordinate, bis du sie löschst; dazu die geladenen Kartenpakete |
+| Hydrantenkarte | bis Version 0.6.0 die Einsatzstelle, die du auf der Karte gesetzt hast; ab Version 0.7.0 stattdessen die Position des Fahrzeugs, das das Wasser bekommt; jeweils als Koordinate, bis du sie löschst; dazu die geladenen Kartenpakete |
 | Kennzeichnungen | welche Gruppe gewählt ist (Warntafel, Gefahrzettel, …) |
 | Strahlenschutz | die eingegebenen Zahlen und welche Rechnung gewählt ist |
 | Sandsack (ab Version 0.3.0) | die eingegebenen Zahlen |
@@ -46,9 +49,14 @@ App ein paar Einstellungen im privaten Speicher der App auf dem Handy:
 | ZMZ (ab Version 0.5.0) | welcher Reiter und welche Taschenkarte gewählt sind |
 | Einstellungen | welche Helfer ein eigenes Symbol haben und in welcher Reihenfolge die Helfer stehen |
 
-Bis auf das TUIS-Formular bezieht sich nichts davon auf eine Person. Die Einsatzstelle ist der Punkt,
-den du selbst auf die Karte tippst, nicht der Standort des Handys; sie verlässt
-das Handy nicht. Was du im TUIS-Formular einträgst, kann eine Rückrufnummer oder
+Bis auf das TUIS-Formular und die Fahrzeugposition bezieht sich nichts davon auf
+eine Person. Die Einsatzstelle (bis Version 0.6.0) ist der Punkt, den du selbst
+auf die Karte tippst, nicht der Standort des Handys. Die Fahrzeugposition (ab
+Version 0.7.0) tippst du ebenfalls auf die Karte, oder du setzt sie mit
+*STANDORT ÜBERNEHMEN*: Dann ist sie der Standort des Handys in diesem Moment. Die
+App speichert nur diesen einen Punkt, keinen Verlauf. Beide verlassen das Handy
+nicht. Eine früher gesetzte Einsatzstelle löscht die App, sobald du die
+Hydrantenkarte ab Version 0.7.0 zum ersten Mal öffnest. Was du im TUIS-Formular einträgst, kann eine Rückrufnummer oder
 eine Angabe zu betroffenen Personen sein; es bleibt ebenfalls auf dem Handy. Das Wort, das im
 Buchstabieralphabet eingegeben wird, und die Zeit der Stoppuhr werden nicht
 gespeichert: Sie liegen nur im Arbeitsspeicher und sind fort, sobald Android
@@ -76,9 +84,12 @@ Speicher → Daten löschen*.
     dieser Nextcloud die IP-Adresse des Handys; was er damit tut, regelt
     dessen Betreiber, meist die Wehr oder ihre Gemeinde, nicht CodeForFire.
 - **Standort.** Die App fragt erst, wenn du in der Hydrantenkarte den
-  Richtungspfeil oder *Mein Standort* zum ersten Mal benutzt. Sie liest ihn nur,
-  solange der Pfeil offen ist oder die Karte dich sucht, und **speichert oder
-  sendet ihn nie**.
+  Richtungspfeil, *Mein Standort* oder (ab Version 0.7.0) *STANDORT ÜBERNEHMEN*
+  zum ersten Mal benutzt. Sie liest ihn nur, solange der Pfeil offen ist oder die
+  Karte dich sucht, und **sendet ihn nie**. **Gespeichert** wird er nur, wenn du
+  ihn mit *STANDORT ÜBERNEHMEN* als Fahrzeugposition setzt: nur auf dem Handy,
+  nicht in der Android-Sicherung, und nur, bis du die Position löschst oder
+  versetzt.
 - **Vibration.** Damit meldet die App, zusammen mit einem kurzen Ton, dass du
   am Hydranten angekommen bist; beides folgt der Lautlos-Einstellung des Handys.
 - **Kamera.** Die App fragt erst, wenn du in den Dokumenten zum ersten Mal
@@ -99,12 +110,13 @@ Betriebssystems unter der Kontrolle der Person, der das Konto gehört.
 CodeForFire hat darauf keinen Zugriff.
 
 Ab Version 0.3.0 sichert Android die Einsatzstelle und die Kartenpakete dabei
-nicht mit, ab Version 0.5.0 ebenso die Dokumente und das TUIS-Formular; sie
-bleiben auf dem Handy. Bei einer direkten Übertragung auf ein neues eigenes
+nicht mit, ab Version 0.5.0 ebenso die Dokumente und das TUIS-Formular und ab
+Version 0.7.0 die Fahrzeugposition; sie bleiben auf dem Handy. Bei einer
+direkten Übertragung auf ein neues eigenes
 Handy kommen ab Android 12 die Kartenpakete und die Dokumente mit; auf
 Android 11 und älter bleiben auch sie auf dem alten Handy und werden neu
-geladen. Die Einsatzstelle und das TUIS-Formular bleiben in jedem Fall auf dem
-alten Handy.
+geladen. Die Einsatzstelle, die Fahrzeugposition und das TUIS-Formular bleiben in
+jedem Fall auf dem alten Handy.
 
 ## Google Play
 
