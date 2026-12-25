@@ -33,14 +33,25 @@ test('the old reds are gone', () => {
 })
 
 test('code has no ligatures, which would turn ">-" into an arrow', () => {
-  assert.match(css(), /font-variant-ligatures:none/)
+  assert.match(css(), /code,pre,kbd,\.expressive-code\*\{font-variant-ligatures:none/)
 })
 
 test('printing keeps the light colours', () => {
-  // The mapping has to be limited to the screen; in print it would win over Starlight's.
-  const source = readFileSync(join(root, 'src/styles/custom.css'), 'utf8')
-  const screen = source.indexOf('@media screen')
-  assert.ok(screen >= 0 && screen < source.indexOf('--sl-color-'))
+  // The brand's colours follow the theme. In print they would put dark areas behind dark text.
+  const withoutScreen = (source) => {
+    let rest = source
+    for (let at; (at = rest.indexOf('@media screen')) >= 0; ) {
+      let end = rest.indexOf('{', at) + 1
+      for (let depth = 1; depth > 0; end++) depth += { '{': 1, '}': -1 }[rest[end]] ?? 0
+      rest = rest.slice(0, at) + rest.slice(end)
+    }
+    return rest
+  }
+  for (const file of ['src/styles/custom.css', 'src/components/ProductCard.astro']) {
+    const elsewhere = withoutScreen(readFileSync(join(root, file), 'utf8'))
+    assert.doesNotMatch(elsewhere, /background(-color)?: var\(--cff-/, file)
+    assert.doesNotMatch(elsewhere, /--sl-color-(?!accent: var\(--cff-signal-deep\))[\w-]+: var\(--cff-/, file)
+  }
 })
 
 test('the header shows the helmet and the name', () => {
@@ -112,4 +123,13 @@ test('red text is the red made for text', () => {
   assert.doesNotMatch(tour, /^\s*color: var\(--rg-red\)/m)
   // A link that holds code is red on the ground of the code.
   assert.match(css(), /--sl-color-bg-inline-code:var\(--cff-surface\)/)
+})
+
+test('keyboard focus looks the same everywhere', () => {
+  const tour = readFileSync(join(root, 'src/components/Rundgang.astro'), 'utf8')
+  const rings = [...tour.matchAll(/:focus-visible\s*\{([^}]*)\}/g)].map((m) => m[1])
+  assert.ok(rings.length > 0)
+  for (const ring of rings.filter((r) => r.includes('outline:'))) assert.match(ring, /var\(--cff-focus\)/)
+  // Starlight moves the ring inside where an element touches the edge; do not override that.
+  assert.doesNotMatch(readFileSync(join(root, 'src/styles/custom.css'), 'utf8'), /outline-offset/)
 })

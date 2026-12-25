@@ -41,7 +41,12 @@ const { name, claim, platforms, logo, tile = false, more, download } = Astro.pro
     padding: 1.5rem;
     border: 1px solid var(--sl-color-gray-5);
     border-radius: var(--cff-radius-lg);
-    background: var(--cff-surface);
+  }
+  /* Not in print: the text is dark there, whatever the theme. */
+  @media screen {
+    .product {
+      background: var(--cff-surface);
+    }
   }
   .product-logo {
     width: 4.5rem;
