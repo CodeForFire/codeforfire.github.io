@@ -88,3 +88,20 @@ test('text has enough contrast', () => {
   }
   for (const theme of [dark, light]) assert.ok(contrast('#FFFFFF', theme['signal-button']) >= 4.5)
 })
+
+test('the apps show their own icons', () => {
+  assert.match(page('/'), /lagebuch-icon-small/)
+  assert.match(page('/'), /fwassist-icon/)
+  assert.match(page('/lagebuch/'), /lagebuch-icon/)
+  for (const address of ['/', '/lagebuch/']) assert.doesNotMatch(page(address), /lagebuch-logo/, address)
+})
+
+test('the landing page shows the badge', () => {
+  assert.match(page('/'), /helmet-badge/)
+})
+
+test('the old addresses redirect', () => {
+  for (const name of ['download', 'probefahrt', 'rundgang', 'vergleich', 'datenschutz']) {
+    assert.ok(page(`/${name}/`).includes(`/lagebuch/${name}/`), name)
+  }
+})

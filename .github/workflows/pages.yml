@@ -32,7 +32,7 @@ jobs:
       - name: Check the brand files
         run: python3 scripts/brand-sync.py --check
 
-      # docs/ from the app repo: the Datenschutz page, the logo, the demo GIF
+      # docs/ from the app repo: the Datenschutz page, the og:image, the demo GIF
       # and the screenshots. Public repo, so the default token is enough.
       - name: Check out CodeForFire/lagebuch (docs only)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

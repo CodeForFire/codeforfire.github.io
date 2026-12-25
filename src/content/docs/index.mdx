@@ -4,11 +4,14 @@ description: Offline-Werkzeuge für die Feuerwehr – Lagebuch für den Einsatzl
 template: splash
 hero:
   tagline: Software für die Feuerwehr, von Feuerwehrleuten. Offline. Open Source. Ohne Abo.
+  image:
+    alt: ''
+    file: ../../brand/helmet-badge.svg
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components'
 import ProductCard from '../../components/ProductCard.astro'
-import lagebuchLogo from '../../assets/lagebuch-logo.png'
+import lagebuchIcon from '../../brand/lagebuch-icon-small.svg'
 import fwassistIcon from '../../assets/fwassist-icon.png'
 
 <div class="products">
@@ -16,7 +19,7 @@ import fwassistIcon from '../../assets/fwassist-icon.png'
     name="Lagebuch"
     claim="Die Einsatzdokumentation für den ELW."
     platforms="Windows, Linux, macOS – Android als Begleitgerät"
-    logo={lagebuchLogo}
+    logo={lagebuchIcon}
     more="/lagebuch/"
     download="/lagebuch/download/"
   >
@@ -29,6 +32,7 @@ import fwassistIcon from '../../assets/fwassist-icon.png'
     claim="Kleine Helfer für die Hosentasche."
     platforms="Android 7.0 und neuer – bei Google Play oder als APK"
     logo={fwassistIcon}
+    tile
     more="/fwassist/"
     download="/fwassist/#installation"
   >

@@ -112,13 +112,6 @@ async function syncDatenschutz(lagebuch) {
 async function syncLagebuchImages(lagebuch) {
   const written = []
 
-  const logoSource = join(lagebuch, 'docs', 'logo', 'lagebuch-logo.png')
-  await required(logoSource, 'the hero logo')
-  const logoTarget = join(siteRoot, 'src', 'assets', 'lagebuch-logo.png')
-  await mkdir(dirname(logoTarget), { recursive: true })
-  await cp(logoSource, logoTarget)
-  written.push(logoTarget)
-
   const bilder = join(siteRoot, 'public', 'bilder')
   await rm(bilder, { recursive: true, force: true })
   await mkdir(bilder, { recursive: true })
@@ -136,9 +129,6 @@ async function syncLagebuchImages(lagebuch) {
       join(siteRoot, 'src', 'assets', 'screenshots'),
     )),
   )
-
-  await cp(logoSource, join(bilder, 'favicon.png'))
-  written.push(join(bilder, 'favicon.png'))
 
   // The social-preview image is the og:image for every page.
   const socialSource = join(lagebuch, 'docs', 'logo', 'lagebuch-social-preview.png')
