@@ -53,6 +53,7 @@ export default defineConfig({
       ],
       customCss: ['./src/brand/brand.css', './src/styles/custom.css'],
       social: [{ icon: 'github', label: 'GitHub', href: ORG }],
+      routeMiddleware: './src/pagination.ts',
       sidebar: [
         {
           label: 'Lagebuch',
