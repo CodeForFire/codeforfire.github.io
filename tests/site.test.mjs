@@ -196,3 +196,21 @@ test('code prints dark on white, also from the dark theme', () => {
   // The light theme's colour is the second one Starlight writes on each word.
   assert.match(page('/lagebuch/download/'), /style="--0:#[0-9A-F]{6};--1:#[0-9A-F]{6}"/)
 })
+
+test('the boxes for the previous and next page stay on this site', () => {
+  const pages = readdirSync(dist('.'), { recursive: true }).filter((f) => f.endsWith('index.html'))
+  const links = pages.flatMap((f) =>
+    [...readFileSync(dist(f), 'utf8').matchAll(/<a\b[^>]*\brel="(?:prev|next)"[^>]*>/g)].map(
+      ([tag]) => `${f}: ${tag.match(/href="([^"]*)"/)[1]}`,
+    ),
+  )
+  assert.ok(links.length >= 8, `only ${links.length} links found`)
+  assert.deepEqual(links.filter((link) => !/: \/[^/]/.test(link)), [])
+})
+
+test('the download page names the first start on macOS 15 and later', () => {
+  const text = page('lagebuch/download').replace(/<[^>]+>/g, '').replace(/&#x26;|&amp;/g, '&')
+  assert.match(text, /macOS 15/)
+  assert.match(text, /Datenschutz & Sicherheit/)
+  assert.match(text, /Dennoch öffnen/)
+})
