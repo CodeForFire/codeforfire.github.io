@@ -78,8 +78,8 @@ Mit *GPX SPEICHERN* (ab Version 0.8.0) kannst du eine geplante oder
 aufgezeichnete Schlauchstrecke als Datei speichern; ohne diesen Tipp entsteht
 keine. Sie enthält den Weg und die Standorte von Wasserentnahme, Pumpen und
 Wasserabgabe, mit Höhen, soweit das Kartenpaket sie hat, aber keine Uhrzeiten.
-Den Ordner wählst du selbst; gehört er zu einem Cloud-Dienst, überträgt dieser
-die Datei. Die Datei liegt außerhalb der App: Andere Apps können sie je nach
+Den Ordner wählst du selbst; gehört er zu einem Cloud-Dienst, kann dieser
+die Datei übertragen. Die Datei liegt außerhalb der App: Andere Apps können sie je nach
 Ordner lesen, und sie bleibt bestehen, wenn du die Strecke in der App löschst
 oder die App deinstallierst. Löschen musst du sie selbst.
 
@@ -123,7 +123,8 @@ Speicher → Daten löschen*. Eine gespeicherte GPX-Datei bleibt dabei erhalten.
   *AUFZEICHNUNG STARTEN* zum ersten Mal benutzt. Sie liest ihn nur, solange der
   Pfeil offen ist, die Karte dich sucht oder eine Aufzeichnung läuft, und
   **sendet ihn nie**. **Gespeichert** wird er nur in zwei Fällen, im
-  Speicher der App und nicht in der Android-Sicherung:
+  Speicher der App und nicht in der Android-Sicherung; davon ausgenommen ist nur
+  eine GPX-Datei, die du [selbst speicherst](#was-die-app-speichert):
   - In der **Hydrantenkarte**, wenn du ihn mit *STANDORT ÜBERNEHMEN* als
     Fahrzeugposition setzt, bis du die Position löschst oder versetzt. Hast du
     die Berechtigung erteilt und kein Fahrzeug gesetzt, sucht die Karte dich
