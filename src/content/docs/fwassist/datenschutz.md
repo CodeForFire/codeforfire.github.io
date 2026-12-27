@@ -1,6 +1,6 @@
 ---
 title: 'Datenschutzerklärung'
-description: 'Welche Daten FwAssist verarbeitet und speichert: kein Konto, kein Server, keine Telemetrie; Internet nur für Kartenpakete und die Dokumente der eigenen Wehr, Standort und Kamerabild werden nie gesendet, der Standort nur auf deinen Wunsch als Fahrzeugposition oder als aufgezeichnete Schlauchstrecke auf dem Handy gespeichert — die Seite für den Play Store und für Datenschutzbeauftragte.'
+description: 'Welche Daten FwAssist verarbeitet und speichert: kein Konto, kein Server, keine Telemetrie; Internet nur für Kartenpakete und die Dokumente der eigenen Wehr, Standort und Kamerabild werden nie gesendet, der Standort nur auf deinen Wunsch als Fahrzeugposition oder als aufgezeichnete Schlauchstrecke auf dem Handy gespeichert, die Schlauchstrecke auf Wunsch auch als GPX-Datei in einem Ordner deiner Wahl — die Seite für den Play Store und für Datenschutzbeauftragte.'
 ---
 Diese Seite beschreibt, welche Daten die Android-App FwAssist verarbeitet. Sie
 gilt für die App aus dem Google Play Store und für die APK von GitHub
@@ -28,7 +28,9 @@ ausdrücklich **keine Rechtsberatung**.
   *STANDORT ÜBERNEHMEN* als Fahrzeugposition setzt (ab Version 0.7.0) und wenn
   du in der Wasserförderung mit *AUFZEICHNUNG STARTEN* den gefahrenen Weg
   aufzeichnest (ab Version 0.8.0). Beides bleibt auf dem Handy, bis du es
-  löschst.
+  löschst; nur wenn du eine Schlauchstrecke mit *GPX SPEICHERN* als Datei
+  speicherst (ab Version 0.8.0), liegt eine Kopie
+  [außerhalb der App](#was-die-app-speichert).
 - **Keine Telemetrie, keine Absturzberichte, keine Werbung**, keine Analyse- oder
   Werbebibliotheken.
 
@@ -68,19 +70,28 @@ das Handy nicht. Eine früher gesetzte Einsatzstelle löscht die App, sobald du 
 Hydrantenkarte ab Version 0.7.0 zum ersten Mal öffnest.
 
 Einen Verlauf speichert nur die Wasserförderung (ab Version 0.8.0), und nur, wenn
-du ihn aufzeichnest: von *AUFZEICHNUNG STARTEN* bis *AUFZEICHNUNG BEENDEN* den
+du ihn aufzeichnest: von *AUFZEICHNUNG STARTEN* bis *WASSERABGABE SETZEN* den
 Weg, den das Handy zurücklegt, ohne Uhrzeiten. Die Punkte unter *PLANEN* tippst
-du selbst auf die Karte. Beides verlässt das Handy nicht.
+du selbst auf die Karte. Die App sendet beides nie.
+
+Mit *GPX SPEICHERN* (ab Version 0.8.0) kannst du eine geplante oder
+aufgezeichnete Schlauchstrecke als Datei speichern; ohne diesen Tipp entsteht
+keine. Sie enthält den Weg und die Standorte von Wasserentnahme, Pumpen und
+Wasserabgabe, mit Höhen, soweit das Kartenpaket sie hat, aber keine Uhrzeiten.
+Den Ordner wählst du selbst; gehört er zu einem Cloud-Dienst, kann dieser
+die Datei übertragen. Die Datei liegt außerhalb der App: Andere Apps können sie je nach
+Ordner lesen, und sie bleibt bestehen, wenn du die Strecke in der App löschst
+oder die App deinstallierst. Löschen musst du sie selbst.
 
 Was du im TUIS-Formular einträgst, kann eine Rückrufnummer oder
-eine Angabe zu betroffenen Personen sein; es bleibt ebenfalls auf dem Handy. Das Wort, das im
+eine Angabe zu betroffenen Personen sein; es bleibt auf dem Handy. Das Wort, das im
 Buchstabieralphabet eingegeben wird, wird nicht gespeichert: Es liegt nur im
 Arbeitsspeicher und ist fort, sobald Android die App beendet.
 
-Andere Apps können diesen Speicher nicht lesen. Öffnest du ein Dokument, gibt
+Andere Apps können den privaten Speicher der App nicht lesen. Öffnest du ein Dokument, gibt
 FwAssist genau diese eine Datei an die App weiter, die du zum Anzeigen wählst. Beim Deinstallieren löscht
-Android ihn vollständig; dasselbe bewirkt *Einstellungen → Apps → FwAssist →
-Speicher → Daten löschen*.
+Android den Speicher der App vollständig; dasselbe bewirkt *Einstellungen → Apps → FwAssist →
+Speicher → Daten löschen*. Eine gespeicherte GPX-Datei bleibt dabei erhalten.
 
 ## Berechtigungen
 
@@ -111,8 +122,9 @@ Speicher → Daten löschen*.
   oder in der Wasserförderung (ab Version 0.8.0) *MEIN STANDORT* oder
   *AUFZEICHNUNG STARTEN* zum ersten Mal benutzt. Sie liest ihn nur, solange der
   Pfeil offen ist, die Karte dich sucht oder eine Aufzeichnung läuft, und
-  **sendet ihn nie**. **Gespeichert** wird er nur in zwei Fällen, nur auf dem
-  Handy und nicht in der Android-Sicherung:
+  **sendet ihn nie**. **Gespeichert** wird er nur in zwei Fällen, im
+  Speicher der App und nicht in der Android-Sicherung; davon ausgenommen ist nur
+  eine GPX-Datei, die du [selbst speicherst](#was-die-app-speichert):
   - In der **Hydrantenkarte**, wenn du ihn mit *STANDORT ÜBERNEHMEN* als
     Fahrzeugposition setzt, bis du die Position löschst oder versetzt. Hast du
     die Berechtigung erteilt und kein Fahrzeug gesetzt, sucht die Karte dich
@@ -121,7 +133,8 @@ Speicher → Daten löschen*.
     gefahrenen Weg auf, nur solange der Helfer im Vordergrund offen ist.
     Verlässt du ihn, pausiert die Aufzeichnung; öffnest du ihn wieder, läuft sie
     weiter, bis du sie beendest. Die Strecke bleibt auf dem Handy, bis du sie
-    löschst. *MEIN STANDORT* zeigt den Standort dort nur an und speichert ihn
+    löschst; eine Kopie, die du mit *GPX SPEICHERN* angelegt hast, bleibt auch
+    danach bestehen. *MEIN STANDORT* zeigt den Standort dort nur an und speichert ihn
     nicht.
 
   Fehlen dem Kartenpaket die Höhen, misst die Wasserförderung die
@@ -159,15 +172,18 @@ nicht mit, ab Version 0.4.0 ebenso die Zeit der Stoppuhr, ab Version 0.5.0 die
 Dokumente und das TUIS-Formular, ab Version 0.6.0 die Messwerte der Rechner
 (Schaummittel, Sandsack, Strahlenschutz, Seilwinde, Baustoffe im Brand und ab
 Version 0.8.0 Schneelast), ab Version 0.7.0 die Fahrzeugposition und ab
-Version 0.8.0 alles, was die Wasserförderung speichert; sie bleiben auf dem Handy. Bei einer
+Version 0.8.0 alles, was die Wasserförderung in der App speichert; sie bleiben auf dem Handy. Bei einer
 direkten Übertragung auf ein neues eigenes
 Handy kommen ab Android 12 die Kartenpakete und die Dokumente mit; auf
 Android 11 und älter bleiben auch sie auf dem alten Handy und werden neu
 geladen. Die Einsatzstelle, die Fahrzeugposition, das TUIS-Formular, die
 Zeit der Stoppuhr, die Messwerte der Rechner und alles, was die Wasserförderung
-speichert, bleiben in jedem Fall auf dem alten Handy. Angaben zur eigenen
+in der App speichert, bleiben in jedem Fall auf dem alten Handy. Angaben zur eigenen
 Ausrüstung, etwa die Nennzugkraft der Winde, und deine Zeitmarken der Stoppuhr
 gehören dagegen zu den Einstellungen, die mitgesichert werden können.
+
+Eine GPX-Datei, die du gespeichert hast, liegt außerhalb der App: Sie wird
+gesichert oder übertragen wie jede andere Datei in ihrem Ordner.
 
 ## Google Play
 
