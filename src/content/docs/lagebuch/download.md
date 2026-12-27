@@ -61,9 +61,11 @@ prüfen](#downloads-prüfen) – das ist nachweisbarer als jede Signatur-Warnung
 - **Windows** – am einfachsten [mit winget](#windows-mit-winget), dann gibt
   es keine Warnung. Sonst `.msi` ausführen; erscheint SmartScreen, *Weitere
   Informationen → Trotzdem ausführen*.
-- **macOS** – `.dmg` öffnen, Lagebuch nach *Programme* ziehen, dann einmalig
-  **Rechtsklick → Öffnen** (oder
-  `xattr -dr com.apple.quarantine /Applications/Lagebuch.app`). Das `.dmg`
+- **macOS** – `.dmg` öffnen, Lagebuch nach *Programme* ziehen und
+  einmal starten. Ab macOS 15 dann in den Systemeinstellungen unter
+  *Datenschutz & Sicherheit* auf **Dennoch öffnen** klicken, bis macOS 14
+  stattdessen **Rechtsklick → Öffnen**. Oder im Terminal:
+  `xattr -dr com.apple.quarantine /Applications/Lagebuch.app`. Das `.dmg`
   wird auf Anfrage gebaut und an das Release angehängt.
 - **Linux** – `sudo apt install ./lagebuch_*.deb`. Bitte `apt`, nicht
   `dpkg -i`: das Paket deklariert seine Systemabhängigkeiten (ICU, fontconfig,

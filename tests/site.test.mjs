@@ -207,3 +207,10 @@ test('the boxes for the previous and next page stay on this site', () => {
   assert.ok(links.length >= 8, `only ${links.length} links found`)
   assert.deepEqual(links.filter((link) => !/: \/[^/]/.test(link)), [])
 })
+
+test('the download page names the first start on macOS 15 and later', () => {
+  const text = page('lagebuch/download').replace(/<[^>]+>/g, '').replace(/&#x26;|&amp;/g, '&')
+  assert.match(text, /macOS 15/)
+  assert.match(text, /Datenschutz & Sicherheit/)
+  assert.match(text, /Dennoch öffnen/)
+})
